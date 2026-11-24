@@ -1,0 +1,137 @@
+# Render Blueprint — API servers. (The frontend is deployed separately on Netlify.)
+# Secrets marked `sync: false` are entered in the Render dashboard per service, never committed.
+#
+# Two services, two databases, two Stripe modes — they never share credentials:
+#   cvm-api-staging  ← branch `staging`, APP_ENV=staging,    Stripe TEST keys,  database `cvm-staging`
+#   cvm-api          ← branch `main`,    APP_ENV=production, Stripe LIVE keys,  database `cvm`
+# The server refuses to boot if a live key is put on staging, a test key on production,
+# or the database names are swapped (see server/config/env.js).
+#
+# Production does NOT auto-deploy: promote a change only after it has been verified on
+# staging, then press "Manual Deploy" on cvm-api (see README §8).
+
+services:
+  # ------------------------------------------------------------------ production
+  - type: web
+    name: cvm-api
+    runtime: node
+    rootDir: server
+    branch: main
+    plan: starter            # always on; the free plan sleeps, delaying the first checkout/webhook by ~1 min
+    region: virginia
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: false        # manual deploys only — after staging verification
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DONATION_CURRENCY
+        value: usd
+      - key: DONATION_MIN_CENTS
+        value: "100"
+      - key: DONATION_MAX_CENTS
+        value: "5000000"
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: EMAIL_TIMEOUT_MS
+        value: "10000"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false          # https://christvisionministries.org
+      - key: CORS_ORIGINS
+        sync: false          # https://christvisionministries.org,https://www.christvisionministries.org
+      - key: API_PUBLIC_URL
+        sync: false          # https://cvm-api.onrender.com or https://api.christvisionministries.org
+      - key: MONGODB_URI
+        sync: false          # Atlas URI ending in /cvm?retryWrites=true&w=majority
+      - key: STRIPE_SECRET_KEY
+        sync: false          # sk_live_… or rk_live_… (test keys are refused here)
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false          # whsec_… of the LIVE-mode endpoint
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false          # Christ Vision Ministries Global <noreply@christvisionministries.org>
+      - key: EMAIL_REPLY_TO
+        sync: false
+      - key: ADMIN_NOTIFY_EMAILS
+        sync: false
+      # Optional — only for photos attached to events in the admin. Leave all three unset to disable.
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_FOLDER
+        value: cvm
+
+  # ------------------------------------------------------------------ staging
+  - type: web
+    name: cvm-api-staging
+    runtime: node
+    rootDir: server
+    branch: staging
+    plan: free               # sleeps after ~15 min idle; first request (or webhook) after that waits ~1 min. Fine for testing.
+    region: virginia
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production    # same runtime behaviour as production…
+      - key: APP_ENV
+        value: staging       # …but test-mode only, separate database
+      - key: NODE_VERSION
+        value: "22"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DONATION_CURRENCY
+        value: usd
+      - key: DONATION_MIN_CENTS
+        value: "100"
+      - key: DONATION_MAX_CENTS
+        value: "5000000"
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: EMAIL_TIMEOUT_MS
+        value: "10000"
+      - key: JWT_SECRET
+        generateValue: true  # different from production, so tokens never cross over
+      - key: CLIENT_URL
+        sync: false          # https://staging--<netlify-site>.netlify.app
+      - key: CORS_ORIGINS
+        sync: false          # same as CLIENT_URL (add deploy-preview URLs if you test those)
+      - key: API_PUBLIC_URL
+        sync: false          # https://cvm-api-staging.onrender.com
+      - key: MONGODB_URI
+        sync: false          # Atlas URI ending in /cvm-staging?retryWrites=true&w=majority
+      - key: STRIPE_SECRET_KEY
+        sync: false          # sk_test_… or rk_test_… (live keys are refused here)
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false          # whsec_… of the TEST-mode endpoint pointing at this service
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false          # e.g. CVM Staging <staging@christvisionministries.org>
+      - key: EMAIL_REPLY_TO
+        sync: false
+      - key: ADMIN_NOTIFY_EMAILS
+        sync: false          # your own inbox while testing — not the church office
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_FOLDER
+        value: cvm-staging

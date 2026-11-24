@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F4EF;color:#291638;font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#48265F}
+a:hover{color:#291638}
+</style>
+</helmet>
+<div style="max-width:1200px;margin:0 auto;padding:clamp(48px,7vw,96px) clamp(20px,5vw,56px);display:flex;flex-direction:column;gap:clamp(64px,8vw,112px)">
+
+  <header style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:center;gap:16px">
+      <img src="assets/cvm-emblem.png" alt="CVM logo" style="width:64px;height:64px;border-radius:50%">
+      <span style="font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#48265F">Christ Vision Ministries Global · Design phase</span>
+    </div>
+    <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(44px,6vw,84px);line-height:1;letter-spacing:-.02em">Creative direction, design system &amp; image plan</h1>
+    <p style="margin:0;max-width:680px;font-size:17px;line-height:1.65;color:#5B4A66">Companion to <a href="CVM Homepage.dc.html">CVM Homepage</a>. All three directions are live in the prototype — switch with the <strong>Creative direction</strong> tweak.</p>
+  </header>
+
+  <section style="display:flex;flex-direction:column;gap:28px">
+    <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:44px;line-height:1">1 · Research notes</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;font-size:15.5px;line-height:1.65;color:#3D2E48">
+      <div style="border-top:1px solid #E9C44D;padding-top:16px"><strong style="color:#291638">Verified content used</strong><br>Vision &amp; mission (Matt 28:18–20, Matt 25:34–37), Vision Education Mission statement, 8 ministries, pastoral staff names and roles, Sunday times (MA 9:30 AM, Liberia 10:00 AM), Cherry Valley address, phones, email, YouTube channel.</div>
+      <div style="border-top:1px solid #E9C44D;padding-top:16px"><strong style="color:#291638">Conflicts to resolve</strong><br>Two US addresses appear online (231 Main St, Cherry Valley vs 88 Webster St, Worcester). The site credits Pastor Moses Makor for Liberia, while the staff list names Apostle S. Melvin Waplo as Senior Pastor–Liberia. Mission wording differs between Home and About pages.</div>
+      <div style="border-top:1px solid #E9C44D;padding-top:16px"><strong style="color:#291638">Patterns borrowed (not copied)</strong><br>Editorial magazines: oversized serif with a quiet sans. Premium nonprofits: one cause per full-bleed chapter. Agency sites: index lists that swap imagery instead of card grids.</div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:28px">
+    <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:44px;line-height:1">2 · Three directions</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px">
+      <sc-for list="{{ directions }}" as="d" hint-placeholder-count="3">
+        <article style="display:flex;flex-direction:column;gap:16px;padding:28px;background:{{ d.bg }};color:{{ d.fg }};border:1px solid rgba(41,22,56,.12)">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:38px;line-height:1">{{ d.name }}</span>
+            <sc-if value="{{ d.rec }}"><span style="font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:#E9C44D;color:#291638">Recommended</span></sc-if>
+          </div>
+          <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;opacity:.9">{{ d.tag }}</span>
+          <dl style="margin:0;display:flex;flex-direction:column;gap:12px;font-size:14.5px;line-height:1.55">
+            <sc-for list="{{ d.rows }}" as="r" hint-placeholder-count="5"><div><dt style="font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.7;margin-bottom:3px">{{ r.k }}</dt><dd style="margin:0">{{ r.v }}</dd></div></sc-for>
+          </dl>
+        </article>
+      </sc-for>
+    </div>
+    <p style="margin:0;max-width:760px;font-size:16px;line-height:1.65;color:#3D2E48"><strong>Recommendation: Cathedral.</strong> It leads with real people in worship, which builds trust fastest, carries the tagline at the largest scale, and gives the purple-and-gold identity room without needing ornament. The arch from Direction 2 is kept as the page's signature frame shape throughout.</p>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:36px">
+    <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:44px;line-height:1">3 · Design system</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">
+      <sc-for list="{{ colors }}" as="c" hint-placeholder-count="7">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="height:96px;background:{{ c.hex }};border:1px solid rgba(41,22,56,.12)"></div>
+          <div style="font-size:14px;font-weight:600">{{ c.name }}</div>
+          <div style="font:12px ui-monospace,Menlo,monospace;color:#5B4A66">{{ c.hex }} · {{ c.use }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column;border-top:1px solid rgba(41,22,56,.16)">
+      <sc-for list="{{ type }}" as="t" hint-placeholder-count="6">
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 32px;padding:18px 0;border-bottom:1px solid rgba(41,22,56,.12)">
+          <span style="width:180px;font:12px ui-monospace,Menlo,monospace;color:#5B4A66">{{ t.spec }}</span>
+          <span style="flex:1;font-family:{{ t.family }};font-size:{{ t.size }};font-weight:{{ t.weight }};font-style:{{ t.style }};letter-spacing:{{ t.ls }};text-transform:{{ t.tt }};line-height:1.1">{{ t.sample }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px">
+      <sc-for list="{{ rules }}" as="r" hint-placeholder-count="6">
+        <div style="border-top:1px solid #E9C44D;padding-top:16px;display:flex;flex-direction:column;gap:8px"><strong style="font-size:15px">{{ r.k }}</strong><span style="font-size:15px;line-height:1.6;color:#3D2E48">{{ r.v }}</span></div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:28px;background:#291638">
+      <span style="display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;background:#E9C44D;color:#291638;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Primary · gold</span>
+      <span style="display:inline-flex;align-items:center;height:52px;padding:0 26px;border-radius:999px;border:1px solid rgba(247,244,239,.45);color:#F7F4EF;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">Ghost · on dark</span>
+      <span style="display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;background:#48265F;color:#F7F4EF;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(233,196,77,.4)">Primary · on ivory</span>
+      <span style="color:#F7F4EF;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid #E9C44D;padding-bottom:4px">Text link →</span>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:28px">
+    <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:44px;line-height:1">4 · Image asset plan</h2>
+    <p style="margin:0;max-width:720px;font-size:15.5px;line-height:1.65;color:#5B4A66">Every image slot in the prototype accepts drag-and-drop. Prefer genuine CVM photography; any licensed stock must be labelled internally and never captioned as CVM. All photos receive the same purple colour-grade overlay so mixed sources feel consistent.</p>
+    <div style="overflow-x:auto">
+      <table style="width:100%;min-width:720px;border-collapse:collapse;font-size:14.5px;line-height:1.5">
+        <thead><tr style="text-align:left;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5B4A66"><th style="padding:12px 12px 12px 0;border-bottom:1px solid #291638">Section</th><th style="padding:12px;border-bottom:1px solid #291638">Subject</th><th style="padding:12px;border-bottom:1px solid #291638">Ratio</th><th style="padding:12px 0 12px 12px;border-bottom:1px solid #291638">Purpose</th></tr></thead>
+        <tbody>
+          <sc-for list="{{ images }}" as="i" hint-placeholder-count="12">
+            <tr><td style="padding:12px 12px 12px 0;border-bottom:1px solid rgba(41,22,56,.12);font-weight:600">{{ i.s }}</td><td style="padding:12px;border-bottom:1px solid rgba(41,22,56,.12)">{{ i.subj }}</td><td style="padding:12px;border-bottom:1px solid rgba(41,22,56,.12);font-family:ui-monospace,Menlo,monospace;font-size:13px">{{ i.r }}</td><td style="padding:12px 0 12px 12px;border-bottom:1px solid rgba(41,22,56,.12);color:#5B4A66">{{ i.p }}</td></tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const R = (o) => Object.entries(o).map(([k, v]) => ({ k, v }));
+    return {
+      directions: [
+        { name: 'Cathedral', tag: 'Full-bleed worship photography, tagline at monumental scale.', rec: true, bg: '#291638', fg: '#F7F4EF', rows: R({ 'Visual style': 'Cinematic, photographic, dark-to-light chapters.', 'Colour': 'Deep purple grounds, purple colour-grade on photos, gold reserved for italics, rules and the primary button.', 'Typography': 'Cormorant Garamond display (light italic for emphasis) + Hanken Grotesk.', 'Hero': 'Edge-to-edge image, headline bottom-left over a gold rule, service times bottom-right.', 'Motion': 'Line-mask headline reveal, slow Ken Burns, a drifting light glow, clip-path image reveals on scroll.' }) },
+        { name: 'Arch', tag: 'The sanctuary window as a recurring frame.', rec: false, bg: '#48265F', fg: '#F7F4EF', rows: R({ 'Visual style': 'Symmetric, contemplative, architectural.', 'Colour': 'Royal purple dominant, gold hairline outlines echoing the emblem rings.', 'Typography': 'Centred serif that breaks out of the arch.', 'Hero': 'A single arched photo, headline crossing it, CTAs below.', 'Motion': 'Slower and quieter: fades, light glow, gentle zoom.' }) },
+        { name: 'Chronicle', tag: 'Editorial and type-led, like a ministry journal.', rec: false, bg: '#FFFFFF', fg: '#291638', rows: R({ 'Visual style': 'Magazine layout, ivory paper, generous whitespace.', 'Colour': 'Ivory and white grounds, purple type, gold as underline only.', 'Typography': 'Very large serif headline with an indented italic second line.', 'Hero': 'Type first, then a panoramic image band with parallax.', 'Motion': 'Typographic reveals, parallax image band.' }) }
+      ],
+      colors: [
+        { name: 'Deepest Purple', hex: '#1C0F27', use: 'footer, loader' },
+        { name: 'Deep Purple', hex: '#291638', use: 'dark sections, ink' },
+        { name: 'Royal Purple', hex: '#48265F', use: 'accent, alt ground' },
+        { name: 'Gold', hex: '#E9C44D', use: 'accents on dark only' },
+        { name: 'Warm Ivory', hex: '#F7F4EF', use: 'light sections' },
+        { name: 'White', hex: '#FFFFFF', use: 'ministries ground' },
+        { name: 'Muted Plum', hex: '#5B4A66', use: 'secondary text on ivory' }
+      ],
+      type: [
+        { spec: 'Display · 54–164px / .9', family: "'Cormorant Garamond',serif", size: '64px', weight: 400, style: 'normal', ls: '-.02em', tt: 'none', sample: 'Raising Kingdom' },
+        { spec: 'Display italic · 300', family: "'Cormorant Garamond',serif", size: '56px', weight: 300, style: 'italic', ls: '-.02em', tt: 'none', sample: 'Transforming Nations' },
+        { spec: 'H2 · 44–96px / .95', family: "'Cormorant Garamond',serif", size: '44px', weight: 400, style: 'normal', ls: '-.02em', tt: 'none', sample: 'Many gifts, one body.' },
+        { spec: 'Statement · 30–54px / 1.16', family: "'Cormorant Garamond',serif", size: '30px', weight: 300, style: 'normal', ls: '0', tt: 'none', sample: 'We exist to win the lost unto the salvation of Christ' },
+        { spec: 'Eyebrow · 12px · .24em', family: "'Hanken Grotesk',sans-serif", size: '12px', weight: 600, style: 'normal', ls: '.24em', tt: 'uppercase', sample: 'Mission & Vision' },
+        { spec: 'Body · 16–18px / 1.65', family: "'Hanken Grotesk',sans-serif", size: '17px', weight: 400, style: 'normal', ls: '0', tt: 'none', sample: 'A faith-driven nonprofit committed to spiritual growth and compassionate outreach.' }
+      ],
+      rules: R({
+        'Spacing': 'Section padding clamp(96px, 12vw, 190px). Page gutter clamp(20px, 5vw, 72px). Max content width 1400px. Internal rhythm 8 / 16 / 24 / 28 / 48 / 96.',
+        'Navigation': 'Floating translucent pill, blur 16px, gold hairline border; darkens after 40px of scroll. Below 1180px it collapses to a full-screen menu with large serif links.',
+        'Image treatment': 'Purple colour-grade (color blend at ~55%), dark scrims only where text sits. Signature arch frame for portraits and hero; square crops elsewhere. No rounded cards.',
+        'Gold usage': 'Only on dark grounds for text. On ivory, gold appears as hairlines; purple carries emphasis. One gold button per view.',
+        'Motion principles': 'One easing (cubic-bezier(.2,.7,.1,1)), 1.1–1.6s durations, reveal once and never loop except the hero light. All motion is off under prefers-reduced-motion or the Motion tweak.',
+        'Responsive': 'Mobile ministries become a stacked story with alternating arch / square crops; Global Presence stacks; hero type scales by viewport; every tap target is at least 44px.'
+      }),
+      images: [
+        { s: 'Hero', subj: 'Worship gathering, hands raised, warm light', r: '16:9 · 2560w', p: 'First impression; emotional tone' },
+        { s: 'About', subj: 'Congregation in prayer', r: '4:5', p: 'Arched main image' },
+        { s: 'About', subj: 'Open Bible / hands detail', r: '1:1', p: 'Overlapping detail' },
+        { s: 'Ministries ×8', subj: 'One photo per ministry in action', r: '4:5', p: 'Swaps on hover in index' },
+        { s: 'Global · MA', subj: 'Massachusetts congregation or building', r: '3:2', p: 'Place identity' },
+        { s: 'Global · Liberia', subj: 'CVM Global Liberia chapter (2024 set)', r: '3:2', p: 'Place identity' },
+        { s: 'Leadership', subj: 'Pastor Moses & First Lady Evelyn Makor', r: '3:4', p: 'Official portrait' },
+        { s: 'Leadership ×3', subj: 'Apostle Waplo, Rev. Kandakai, Pst. Hallie', r: '3:4', p: 'Small arched portraits' },
+        { s: 'VEM', subj: 'Classroom, natural light', r: '16:9 · 2560w', p: 'Full-bleed chapter' },
+        { s: 'VEM ×3', subj: 'Child reading · teacher · outreach', r: '4:5 / 1:1 / 4:5', p: 'Staggered strip' },
+        { s: 'Watch Online', subj: 'Sermon still from YouTube', r: '4:5', p: 'Media entry point' },
+        { s: 'Logo', subj: 'Original vector / high-res file', r: 'SVG or PNG', p: 'Current version is cropped from a photo' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

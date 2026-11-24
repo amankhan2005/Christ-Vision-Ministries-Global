@@ -1,0 +1,43 @@
+{
+  "name": "cvm-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Christ Vision Ministries Global — API server",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js",
+    "test": "node --test --test-concurrency=1 --test-reporter=spec \"tests/**/*.test.js\"",
+    "seed": "node --env-file-if-exists=.env scripts/seed.js",
+    "create-admin": "node --env-file-if-exists=.env scripts/createAdmin.js",
+    "email:preview": "node --env-file-if-exists=.env scripts/previewEmails.js",
+    "db:indexes": "node --env-file-if-exists=.env scripts/dbIndexes.js",
+    "verify:stripe": "node --env-file-if-exists=.env scripts/verifyStripe.js",
+    "verify:email": "node --env-file-if-exists=.env scripts/verifyEmail.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cloudinary": "^2.11.0",
+    "compression": "^1.8.2",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.24.11",
+    "morgan": "^1.12.1",
+    "multer": "^2.5.0",
+    "resend": "^6.39.0",
+    "sharp": "^0.35.5",
+    "stripe": "^23.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^11.4.0",
+    "supertest": "^7.3.2"
+  }
+}

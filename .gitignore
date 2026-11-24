@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+server/email-previews/
+client/dist/
+.DS_Store
+*.log
+client/test-results/
+client/playwright-report/

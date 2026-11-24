@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F7F4EF;color:#291638;font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+a:hover{color:#E9C44D}
+::selection{background:#E9C44D;color:#291638}
+input,textarea,button{font-family:inherit}
+input::placeholder,textarea::placeholder{color:#9C8BAA}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</helmet>
+
+<div data-loader="" style="position:fixed;inset:0;z-index:100;background:#1C0F27;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;color:#F7F4EF">
+  <div data-loader-mark="" style="display:flex;flex-direction:column;align-items:center;gap:22px">
+    <img src="assets/cvm-emblem.png" alt="" style="width:112px;height:112px;border-radius:50%;display:block">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.36em;text-transform:uppercase;font-weight:500;color:#E9C44D">Christ Vision Ministries Global</div>
+  </div>
+  <div style="width:180px;height:1px;background:rgba(233,196,77,.2);overflow:hidden"><div data-loader-bar="" style="height:100%;background:#E9C44D;transform-origin:left;transform:scaleX(0)"></div></div>
+</div>
+
+<header style="position:fixed;top:14px;left:0;right:0;z-index:50;padding:0 clamp(12px,3vw,32px);pointer-events:none">
+  <nav style="pointer-events:auto;max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px 8px 8px 10px;border-radius:999px;background:{{ navBg }};backdrop-filter:blur(16px);border:1px solid rgba(233,196,77,.2);transition:background .5s ease;color:#F7F4EF">
+    <a href="#home" style="display:flex;align-items:center;gap:12px;color:#F7F4EF">
+      <img src="assets/cvm-emblem.png" alt="Christ Vision Ministries Global logo" style="width:46px;height:46px;border-radius:50%;display:block">
+      <span style="display:flex;flex-direction:column;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:15px;line-height:1.1;letter-spacing:.06em;text-transform:uppercase">
+        <span>Christ Vision</span><span style="color:#E9C44D">Ministries Global</span>
+      </span>
+    </a>
+    <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:clamp(14px,1.8vw,30px);font-size:13.5px;font-weight:500;letter-spacing:.02em">
+        <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="7">
+          <a href="{{ l.href }}" style="color:#EDE6F2;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s, color .3s" style-hover="color:#E9C44D;border-bottom-color:rgba(233,196,77,.6)">{{ l.label }}</a>
+        </sc-for>
+      </div>
+    </sc-if>
+    <div style="display:flex;align-items:center;gap:8px">
+      <a href="#contact" style="display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:999px;background:#E9C44D;color:#291638;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:background .3s, transform .3s" style-hover="background:#F3D778;color:#291638;transform:translateY(-1px)">Donate</a>
+      <sc-if value="{{ compact }}">
+        <button type="button" onClick="{{ toggleMenu }}" aria-label="Open menu" style="height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(247,244,239,.35);background:transparent;color:#F7F4EF;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer">{{ menuLabel }}</button>
+      </sc-if>
+    </div>
+  </nav>
+</header>
+
+<sc-if value="{{ menuOpen }}">
+  <div style="position:fixed;inset:0;z-index:40;background:#1C0F27;color:#F7F4EF;display:flex;flex-direction:column;justify-content:space-between;padding:120px clamp(24px,6vw,64px) 40px;overflow:auto">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="7">
+        <a href="{{ l.href }}" onClick="{{ l.onClick }}" style="display:flex;align-items:baseline;gap:18px;padding:10px 0;border-bottom:1px solid rgba(233,196,77,.14);font-family:'Cormorant Garamond',serif;font-size:clamp(34px,8vw,56px);line-height:1.1;color:#F7F4EF">
+          <span style="font-family:'Hanken Grotesk',sans-serif;font-size:11px;letter-spacing:.16em;color:#E9C44D">{{ l.num }}</span>{{ l.label }}
+        </a>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px 32px;padding-top:32px;font-size:14px;color:#CBBFD6">
+      <span>Sunday · Massachusetts 9:30 AM</span><span>Sunday · Liberia 10:00 AM</span><span>info@christvisionministries.org</span>
+    </div>
+  </div>
+</sc-if>
+
+<main>
+<!-- HERO: Cathedral -->
+<sc-if value="{{ heroCathedral }}" hint-placeholder-val="{{ true }}">
+<section id="home" data-screen-label="01 Hero" style="position:relative;height:100svh;min-height:680px;overflow:hidden;background:#1C0F27;color:#F7F4EF">
+  <div data-kenburns="" style="position:absolute;inset:0;transform-origin:62% 38%">
+    <image-slot id="hero-cathedral" shape="rect" placeholder="HERO · Worship gathering, hands raised in warm stage light · 16:9 landscape, 2560px+"></image-slot>
+  </div>
+  <div style="position:absolute;inset:0;pointer-events:none;background:#48265F;mix-blend-mode:color;opacity:.6"></div>
+  <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(28,15,39,.7) 0%,rgba(41,22,56,.1) 30%,rgba(41,22,56,.45) 62%,rgba(28,15,39,.97) 100%)"></div>
+  <div data-sweep="" style="position:absolute;inset:-25% -30%;pointer-events:none;background:radial-gradient(34% 42% at 64% 30%,rgba(233,196,77,.24),rgba(233,196,77,0) 70%);mix-blend-mode:screen"></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:0 clamp(20px,5vw,72px) clamp(28px,5vh,56px);pointer-events:none">
+    <div style="max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(22px,4vh,44px)">
+      <div data-hero-fade="" style="display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#E9C44D">
+        <span style="width:44px;height:1px;background:#E9C44D"></span>Christ Vision Ministries Global · Est. 2015
+      </div>
+      <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(54px,9.4vw,164px);line-height:.9;letter-spacing:-.022em">
+        <span style="display:block;overflow:hidden;padding-bottom:.08em"><span data-line="" style="display:block">Raising Kingdom</span></span>
+        <span style="display:block;overflow:hidden;padding-bottom:.08em"><span data-line="" style="display:block">Leaders,</span></span>
+        <span style="display:block;overflow:hidden;padding-bottom:.1em"><span data-line="" style="display:block;font-style:italic;font-weight:300;color:#E9C44D">Transforming Nations</span></span>
+      </h1>
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;border-top:1px solid rgba(233,196,77,.28);padding-top:clamp(20px,3vh,30px)">
+        <div data-hero-fade="" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;pointer-events:auto">
+          <p style="margin:0;max-width:400px;font-size:16px;line-height:1.6;color:#E4DBEB">We exist to win the lost unto the salvation of Christ, through the teaching of His word.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <a href="#ministries" style="display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 28px;border-radius:999px;background:#E9C44D;color:#291638;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:background .3s, gap .3s" style-hover="background:#F3D778;color:#291638;gap:16px">Explore Our Ministry <span>→</span></a>
+            <a href="https://www.youtube.com/channel/UC6OaHTpnRcTDO1P36ujRUSQ" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 26px;border-radius:999px;border:1px solid rgba(247,244,239,.45);color:#F7F4EF;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:border-color .3s, background .3s" style-hover="border-color:#E9C44D;background:rgba(233,196,77,.1);color:#F7F4EF"><span style="font-size:10px">▶</span> Watch Online</a>
+          </div>
+        </div>
+        <div data-hero-fade="" style="display:flex;gap:32px;font-size:13px;line-height:1.5;color:#CBBFD6">
+          <div><div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#E9C44D">Massachusetts</div>Sundays · 9:30 AM</div>
+          <div><div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#E9C44D">Liberia</div>Sundays · 10:00 AM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<!-- HERO: Arch -->
+<sc-if value="{{ heroArch }}">
+<section id="home" data-screen-label="01 Hero" style="position:relative;min-height:100svh;overflow:hidden;background:#291638;color:#F7F4EF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,3.5vh,36px);padding:clamp(108px,14vh,140px) clamp(20px,5vw,72px) clamp(32px,5vh,56px);box-sizing:border-box">
+  <div data-sweep="" style="position:absolute;inset:-20% -30%;pointer-events:none;background:radial-gradient(30% 40% at 50% 40%,rgba(233,196,77,.16),rgba(233,196,77,0) 70%)"></div>
+  <div data-hero-fade="" style="position:relative;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#E9C44D;text-align:center">Christ Vision Ministries Global · Est. 2015</div>
+  <div style="position:relative;width:100%;display:grid;place-items:center">
+    <div style="position:relative;width:min(540px,78vw);height:min(60svh,640px)">
+      <div style="position:absolute;inset:-14px -14px 0;border:1px solid rgba(233,196,77,.45);border-bottom:none;border-radius:999px 999px 0 0;pointer-events:none"></div>
+      <div style="position:absolute;inset:0;border-radius:999px 999px 0 0;overflow:hidden;background:#1C0F27">
+        <div data-kenburns="" style="position:absolute;inset:0">
+          <image-slot id="hero-arch" shape="rect" placeholder="HERO · Person in prayer, soft window light · 3:4 portrait"></image-slot>
+        </div>
+        <div style="position:absolute;inset:0;pointer-events:none;background:#48265F;mix-blend-mode:color;opacity:.55"></div>
+        <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(41,22,56,0) 30%,rgba(41,22,56,.75) 100%)"></div>
+      </div>
+    </div>
+    <h1 style="position:absolute;left:0;right:0;top:50%;transform:translateY(-38%);margin:0;text-align:center;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(48px,8.4vw,144px);line-height:.92;letter-spacing:-.02em;pointer-events:none;text-shadow:0 2px 40px rgba(28,15,39,.45)">
+      <span style="display:block;overflow:hidden;padding-bottom:.08em"><span data-line="" style="display:block">Raising Kingdom Leaders,</span></span>
+      <span style="display:block;overflow:hidden;padding-bottom:.1em"><span data-line="" style="display:block;font-style:italic;font-weight:300;color:#E9C44D">Transforming Nations</span></span>
+    </h1>
+  </div>
+  <div data-hero-fade="" style="position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+    <a href="#ministries" style="display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 28px;border-radius:999px;background:#E9C44D;color:#291638;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:background .3s, gap .3s" style-hover="background:#F3D778;color:#291638;gap:16px">Explore Our Ministry <span>→</span></a>
+    <a href="https://www.youtube.com/channel/UC6OaHTpnRcTDO1P36ujRUSQ" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 26px;border-radius:999px;border:1px solid rgba(247,244,239,.45);color:#F7F4EF;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase" style-hover="border-color:#E9C44D;color:#F7F4EF"><span style="font-size:10px">▶</span> Watch Online</a>
+  </div>
+  <div data-hero-fade="" style="position:relative;font-size:13px;color:#CBBFD6;text-align:center">Sundays · Massachusetts 9:30 AM · Liberia 10:00 AM</div>
+</section>
+</sc-if>
+
+<!-- HERO: Chronicle -->
+<sc-if value="{{ heroChronicle }}">
+<section id="home" data-screen-label="01 Hero" style="position:relative;min-height:100svh;background:#F7F4EF;color:#291638;display:flex;flex-direction:column;padding-top:clamp(112px,15vh,160px);box-sizing:border-box">
+  <div style="padding:0 clamp(20px,5vw,72px)">
+    <div style="max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(20px,3vh,36px)">
+      <div data-hero-fade="" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#48265F;border-bottom:1px solid rgba(41,22,56,.16);padding-bottom:16px">
+        <span>Christ Vision Ministries Global</span><span>Est. 2015 · Massachusetts · Liberia</span>
+      </div>
+      <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(54px,10.4vw,184px);line-height:.88;letter-spacing:-.03em">
+        <span style="display:block;overflow:hidden;padding-bottom:.08em"><span data-line="" style="display:block">Raising Kingdom Leaders,</span></span>
+        <span style="display:block;overflow:hidden;padding-bottom:.1em"><span data-line="" style="display:block;font-style:italic;font-weight:300;color:#48265F;padding-left:clamp(0px,8vw,140px)">Transforming Nations</span></span>
+      </h1>
+      <div data-hero-fade="" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+        <p style="margin:0;max-width:440px;font-size:17px;line-height:1.6;color:#5B4A66">We exist to win the lost unto the salvation of Christ, through the teaching of His word.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a href="#ministries" style="display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 28px;border-radius:999px;background:#48265F;color:#F7F4EF;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:background .3s, gap .3s" style-hover="background:#291638;color:#E9C44D;gap:16px">Explore Our Ministry <span>→</span></a>
+          <a href="https://www.youtube.com/channel/UC6OaHTpnRcTDO1P36ujRUSQ" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 26px;border-radius:999px;border:1px solid rgba(41,22,56,.35);color:#291638;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase" style-hover="border-color:#48265F;color:#48265F"><span style="font-size:10px">▶</span> Watch Online</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="position:relative;flex:1;min-height:clamp(260px,40vh,520px);margin-top:clamp(28px,5vh,56px);overflow:hidden;background:#291638">
+    <div data-parallax="0.12" style="position:absolute;left:0;right:0;top:-14%;bottom:-14%">
+      <div data-kenburns="" style="position:absolute;inset:0">
+        <image-slot id="hero-chronicle" shape="rect" placeholder="HERO · Congregation in worship, wide · 21:9 panoramic, 2560px+"></image-slot>
+      </div>
+    </div>
+    <div style="position:absolute;inset:0;pointer-events:none;background:#48265F;mix-blend-mode:color;opacity:.5"></div>
+    <div data-sweep="" style="position:absolute;inset:-30%;pointer-events:none;background:radial-gradient(30% 50% at 60% 40%,rgba(233,196,77,.2),rgba(233,196,77,0) 70%);mix-blend-mode:screen"></div>
+  </div>
+</section>
+</sc-if>
+
+<!-- ABOUT -->
+<section id="about" data-screen-label="02 About" style="scroll-margin-top:0;background:#F7F4EF;padding:clamp(96px,13vw,190px) clamp(20px,5vw,72px)">
+  <div style="max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(48px,7vw,120px);align-items:center">
+    <div style="flex:1 1 420px;position:relative;padding-bottom:clamp(40px,6vw,90px);padding-right:clamp(20px,4vw,60px)">
+      <div data-reveal="img" style="position:relative;aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;background:#E7E0D6">
+        <div data-parallax="0.06" style="position:absolute;left:0;right:0;top:-10%;bottom:-10%">
+          <image-slot id="about-main" shape="rect" placeholder="ABOUT · Sunday service, congregation in prayer · 4:5 portrait"></image-slot>
+        </div>
+      </div>
+      <div data-reveal="up" data-delay="250" style="position:absolute;right:0;bottom:0;width:46%;aspect-ratio:1/1;border:10px solid #F7F4EF;background:#E7E0D6;overflow:hidden">
+        <image-slot id="about-detail" shape="rect" placeholder="ABOUT · Open Bible / hands, close detail · 1:1"></image-slot>
+      </div>
+      <div data-reveal="up" data-delay="400" style="position:absolute;left:0;bottom:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(64px,8vw,120px);line-height:.8;color:#48265F">2015</div>
+    </div>
+    <div style="flex:1.15 1 460px;display:flex;flex-direction:column;gap:28px">
+      <div data-reveal="up" style="display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#48265F"><span style="width:44px;height:1px;background:#E9C44D"></span>About the Ministry</div>
+      <h2 data-reveal="line" style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(40px,5.2vw,82px);line-height:1;letter-spacing:-.015em;text-wrap:balance">Transforming lives through <em style="font-weight:300;color:#48265F">faith, service, and vision.</em></h2>
+      <p data-reveal="up" style="margin:0;max-width:560px;font-size:18px;line-height:1.7;color:#3D2E48;text-wrap:pretty">Christ Vision Ministries Global is a faith-driven nonprofit organization committed to spiritual growth, community empowerment, education, and compassionate outreach—locally and globally.</p>
+      <p data-reveal="up" data-delay="100" style="margin:0;max-width:560px;font-size:16px;line-height:1.7;color:#5B4A66;text-wrap:pretty">Christ Vision Ministries is a growing and vibrant church with branches in Liberia and Massachusetts, USA. Our doors are open to all seeking spiritual growth, community, and a connection with God — come as you are, regardless of your denomination or background.</p>
+      <div data-reveal="up" data-delay="200" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:24px;margin-top:12px">
+        <div style="border-top:1px solid #E9C44D;padding-top:16px"><div style="font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.1">Est. 2015</div><div style="font-size:13px;color:#5B4A66;margin-top:4px">Founded</div></div>
+        <div style="border-top:1px solid #E9C44D;padding-top:16px"><div style="font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.1">Massachusetts</div><div style="font-size:13px;color:#5B4A66;margin-top:4px">United States</div></div>
+        <div style="border-top:1px solid #E9C44D;padding-top:16px"><div style="font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.1">Liberia</div><div style="font-size:13px;color:#5B4A66;margin-top:4px">West Africa</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section data-screen-label="03 Mission &amp; Vision" style="position:relative;background:#291638;color:#F7F4EF;padding:clamp(96px,13vw,190px) clamp(20px,5vw,72px);overflow:hidden">
+  <img src="assets/cvm-emblem.png" alt="" aria-hidden="true" style="position:absolute;right:-12vw;top:50%;transform:translateY(-50%);width:min(58vw,820px);height:auto;border-radius:50%;opacity:.05;filter:grayscale(1) brightness(2);pointer-events:none">
+  <div style="position:relative;max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(56px,8vw,110px)">
+    <div data-reveal="up" style="display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#E9C44D"><span style="width:44px;height:1px;background:#E9C44D"></span>Mission &amp; Vision</div>
+    <div style="display:flex;flex-direction:column">
+      <div data-reveal="rule" style="height:1px;background:rgba(233,196,77,.4)"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:24px clamp(32px,6vw,110px);padding:clamp(36px,5vw,64px) 0">
+        <div data-reveal="up" style="flex:0 1 260px;display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:72px;line-height:.8;color:#E9C44D">I</span>
+          <span style="font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase">Our Vision</span>
+          <span style="font-size:14px;color:#B6A7C4">Matthew 28:18–20</span>
+        </div>
+        <p data-reveal="line" style="flex:1 1 560px;margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(30px,3.5vw,54px);line-height:1.16;letter-spacing:-.005em;text-wrap:pretty">We exist to win the lost unto the salvation of Christ, through the teaching of His word; <em style="color:#E9C44D">minister to the needy, with the love of God,</em> as Christ has commanded us.</p>
+      </div>
+      <div data-reveal="rule" style="height:1px;background:rgba(233,196,77,.4)"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:24px clamp(32px,6vw,110px);padding:clamp(36px,5vw,64px) 0">
+        <div data-reveal="up" style="flex:0 1 260px;display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:72px;line-height:.8;color:#E9C44D">II</span>
+          <span style="font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase">Our Mission</span>
+          <span style="font-size:14px;color:#B6A7C4">Matthew 25:34–37</span>
+        </div>
+        <p data-reveal="line" style="flex:1 1 560px;margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(30px,3.5vw,54px);line-height:1.16;letter-spacing:-.005em;text-wrap:pretty">To devote ourselves to the love of mankind and the provision of services to the needy and the under-privileged within our communities and the larger society. <em style="color:#E9C44D">Commit ourselves to teaching the word of God for Christian discipleship.</em></p>
+      </div>
+      <div data-reveal="rule" style="height:1px;background:rgba(233,196,77,.4)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MINISTRIES -->
+<section id="ministries" data-screen-label="04 Ministries" style="background:#FFFFFF;padding:clamp(96px,12vw,170px) clamp(20px,5vw,72px)">
+  <div style="max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(40px,6vw,80px)">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div data-reveal="up" style="display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#48265F"><span style="width:44px;height:1px;background:#E9C44D"></span>Our Ministries</div>
+        <h2 data-reveal="line" style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(44px,6vw,96px);line-height:.95;letter-spacing:-.02em">Many gifts, <em style="font-weight:300;color:#48265F">one body.</em></h2>
+      </div>
+      <p data-reveal="up" style="margin:0;max-width:380px;font-size:16px;line-height:1.65;color:#5B4A66">Eight ministries serve the life of the church — each a place to belong, grow and serve.</p>
+    </div>
+
+    <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,96px);align-items:start">
+        <div style="display:flex;flex-direction:column;border-top:1px solid rgba(41,22,56,.14)">
+          <sc-for list="{{ ministries }}" as="m" hint-placeholder-count="8">
+            <button type="button" onMouseEnter="{{ m.select }}" onFocus="{{ m.select }}" onClick="{{ m.select }}" style="appearance:none;border:none;border-bottom:1px solid rgba(41,22,56,.14);background:transparent;cursor:pointer;text-align:left;display:flex;align-items:baseline;gap:20px;padding:clamp(14px,1.6vw,22px) 0;opacity:{{ m.op }};transition:opacity .5s ease;color:#291638" style-focus="outline:1px solid #48265F;outline-offset:4px">
+              <span style="font-size:12px;font-weight:600;letter-spacing:.14em;color:#48265F;width:28px;flex:none">{{ m.num }}</span>
+              <span style="flex:1;font-family:'Cormorant Garamond',serif;font-size:clamp(30px,3.1vw,50px);line-height:1.05;transform:translateX({{ m.shift }}px);transition:transform .7s cubic-bezier(.2,.7,.1,1)">{{ m.name }}</span>
+              <span style="font-size:20px;color:#48265F;opacity:{{ m.arrowOp }};transition:opacity .4s">→</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="position:sticky;top:104px">
+          <div data-reveal="img" style="position:relative;height:min(76vh,780px);min-height:520px;border-radius:999px 999px 0 0;overflow:hidden;background:#291638">
+            <sc-for list="{{ ministries }}" as="m" hint-placeholder-count="1">
+              <div style="position:absolute;inset:0;opacity:{{ m.imgOp }};transform:scale({{ m.imgScale }});transition:opacity .9s ease, transform 1.6s cubic-bezier(.2,.7,.1,1)">
+                <image-slot id="{{ m.slot }}" shape="rect" placeholder="{{ m.ph }}"></image-slot>
+              </div>
+            </sc-for>
+            <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(28,15,39,0) 40%,rgba(28,15,39,.92) 100%)"></div>
+            <div style="position:absolute;left:0;right:0;bottom:0;padding:clamp(24px,3vw,44px);color:#F7F4EF;display:flex;flex-direction:column;gap:12px;pointer-events:none">
+              <span style="font-size:12px;font-weight:600;letter-spacing:.2em;color:#E9C44D">{{ active.num }} / 08</span>
+              <span style="font-family:'Cormorant Garamond',serif;font-size:clamp(36px,3.6vw,56px);line-height:1">{{ active.name }}</span>
+              <span style="max-width:440px;font-size:15.5px;line-height:1.6;color:#E4DBEB">{{ active.desc }}</span>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:6px">
+                <a href="#" style="pointer-events:auto;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#F7F4EF;border-bottom:1px solid #E9C44D;padding-bottom:4px" style-hover="color:#E9C44D">Explore ministry →</a>
+                <sc-if value="{{ drafts }}"><span style="font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border:1px dashed rgba(233,196,77,.7);color:#E9C44D">Draft copy · confirm</span></sc-if>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ mobile }}">
+      <div style="display:flex;flex-direction:column;gap:44px">
+        <sc-for list="{{ ministries }}" as="m" hint-placeholder-count="8">
+          <article style="display:flex;flex-direction:column;gap:14px">
+            <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:#291638;border-radius:{{ m.mRadius }}">
+              <image-slot id="{{ m.slot }}" shape="rect" placeholder="{{ m.ph }}"></image-slot>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:14px"><span style="font-size:12px;font-weight:600;letter-spacing:.14em;color:#48265F">{{ m.num }}</span><span style="font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1.05">{{ m.name }}</span></div>
+            <p style="margin:0;font-size:15.5px;line-height:1.6;color:#5B4A66">{{ m.desc }}</p>
+            <a href="#" style="align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#48265F;border-bottom:1px solid #E9C44D">Explore ministry →</a>
+          </article>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+</section>
+
+<!-- GLOBAL PRESENCE -->
+<section id="global" data-screen-label="05 Global Presence" style="position:relative;background:#48265F;color:#F7F4EF;padding:clamp(96px,12vw,170px) clamp(20px,5vw,72px);overflow:hidden">
+  <div style="max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(48px,7vw,96px)">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div data-reveal="up" style="display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#E9C44D"><span style="width:44px;height:1px;background:#E9C44D"></span>Global Presence</div>
+        <h2 data-reveal="line" style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(44px,6vw,96px);line-height:.95;letter-spacing:-.02em">One family, <em style="font-weight:300;color:#E9C44D">two shores.</em></h2>
+      </div>
+      <p data-reveal="up" style="margin:0;max-width:420px;font-size:16px;line-height:1.65;color:#E4DBEB">Join us in worship and fellowship, whether you're in Liberia or Massachusetts – we are a global family united in faith.</p>
+    </div>
+    <div style="position:relative">
+      <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+        <div data-reveal="up" style="position:absolute;left:25%;right:25%;top:-56px;height:120px;pointer-events:none">
+          <svg viewBox="0 0 1000 120" preserveAspectRatio="none" style="width:100%;height:100%;overflow:visible"><path d="M0 118 C 260 -30, 740 -30, 1000 118" fill="none" stroke="#E9C44D" stroke-width="1" stroke-dasharray="3 7" vector-effect="non-scaling-stroke"></path></svg>
+          <span style="position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#E9C44D;background:#48265F;padding:0 12px">Atlantic</span>
+        </div>
+      </sc-if>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(28px,4vw,64px)">
+        <sc-for list="{{ places }}" as="p" hint-placeholder-count="2">
+          <article data-reveal="up" data-delay="{{ p.delay }}" style="display:flex;flex-direction:column;gap:24px;padding-top:28px;border-top:1px solid rgba(233,196,77,.45)">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px">
+              <span style="font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#E9C44D">{{ p.region }}</span>
+              <span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#CBBFD6">{{ p.coords }}</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+              <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(38px,4vw,60px);line-height:1">{{ p.name }}</h3>
+              <div style="text-align:right"><div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(34px,3.4vw,50px);line-height:1;color:#E9C44D">{{ p.time }}</div><div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#CBBFD6;margin-top:6px">Local time · {{ p.tz }}</div></div>
+            </div>
+            <div style="position:relative;aspect-ratio:3/2;overflow:hidden;background:#291638">
+              <div data-parallax="0.05" style="position:absolute;left:0;right:0;top:-8%;bottom:-8%;transition:transform .9s cubic-bezier(.2,.7,.1,1)" style-hover="transform:scale(1.04)">
+                <image-slot id="{{ p.slot }}" shape="rect" placeholder="{{ p.ph }}"></image-slot>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;font-size:14.5px;line-height:1.5">
+              <div><div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#CBBFD6;margin-bottom:6px">Sunday Worship</div>{{ p.service }}</div>
+              <div><div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#CBBFD6;margin-bottom:6px">Led by</div>{{ p.lead }}</div>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership" data-screen-label="06 Leadership" style="background:#F7F4EF;padding:clamp(96px,12vw,170px) clamp(20px,5vw,72px)">
+  <div style="max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(48px,7vw,96px)">
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(40px,7vw,120px);align-items:center">
+      <div data-reveal="img" style="flex:1 1 380px;position:relative;aspect-ratio:3/4;max-height:820px;border-radius:999px 999px 0 0;overflow:hidden;background:#E7E0D6">
+        <image-slot id="lead-makor" shape="rect" placeholder="PORTRAIT · Pastor Moses &amp; First Lady Evelyn Makor · official photo, 3:4"></image-slot>
+      </div>
+      <div style="flex:1.2 1 440px;display:flex;flex-direction:column;gap:26px">
+        <div data-reveal="up" style="display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#48265F"><span style="width:44px;height:1px;background:#E9C44D"></span>Leadership</div>
+        <h2 data-reveal="line" style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(44px,5.6vw,88px);line-height:.95;letter-spacing:-.02em">Pastor Moses Z. Makor</h2>
+        <div data-reveal="up" style="font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#48265F">Senior Pastor &amp; General Overseer</div>
+        <p data-reveal="up" style="margin:0;max-width:520px;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(22px,2vw,28px);line-height:1.4;color:#3D2E48">Pastor Moses Makor delivers inspiring sermons that explore and apply biblical teachings to our daily lives.</p>
+        <div data-reveal="up" style="display:flex;flex-direction:column;gap:4px;padding-top:22px;border-top:1px solid rgba(41,22,56,.14);max-width:520px">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.1">Min. Evelyn Makor</span>
+          <span style="font-size:14px;color:#5B4A66">First Lady · Elder / Minister</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <div data-reveal="up" style="font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#48265F;padding-bottom:18px;border-bottom:1px solid rgba(41,22,56,.18)">Pastoral Staff</div>
+      <sc-for list="{{ leaders }}" as="l" hint-placeholder-count="3">
+        <div data-reveal="up" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px clamp(20px,3vw,48px);padding:20px 12px;border-bottom:1px solid rgba(41,22,56,.14);transition:background .4s" style-hover="background:#EFE9E0">
+          <div style="width:72px;height:96px;flex:none;border-radius:999px 999px 0 0;overflow:hidden;background:#E7E0D6">
+            <image-slot id="{{ l.slot }}" shape="rect" placeholder="Portrait"></image-slot>
+          </div>
+          <span style="flex:1 1 280px;font-family:'Cormorant Garamond',serif;font-size:clamp(28px,2.8vw,42px);line-height:1.05">{{ l.name }}</span>
+          <span style="flex:0 1 220px;font-size:14px;font-weight:600;letter-spacing:.06em;color:#48265F">{{ l.role }}</span>
+          <span style="flex:0 1 200px;font-size:14px;color:#5B4A66">{{ l.place }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- VISION EDUCATION MISSION -->
+<section id="vem" data-screen-label="07 Vision Education Mission" style="position:relative;background:#1C0F27;color:#F7F4EF;overflow:hidden">
+  <div style="position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:clamp(120px,16vh,180px) clamp(20px,5vw,72px) clamp(64px,9vw,120px);box-sizing:border-box">
+    <div data-parallax="0.15" style="position:absolute;left:0;right:0;top:-15%;bottom:-15%">
+      <image-slot id="vem-hero" shape="rect" placeholder="VEM · Children in a classroom in Liberia, natural light · 16:9, 2560px+"></image-slot>
+    </div>
+    <div style="position:absolute;inset:0;pointer-events:none;background:#48265F;mix-blend-mode:color;opacity:.45"></div>
+    <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(28,15,39,.92) 0%,rgba(28,15,39,.6) 50%,rgba(28,15,39,.15) 100%),linear-gradient(0deg,rgba(28,15,39,.9) 0%,rgba(28,15,39,0) 40%)"></div>
+    <div style="position:relative;max-width:1400px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:28px;pointer-events:none">
+      <div data-reveal="up" style="display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#E9C44D"><span style="width:44px;height:1px;background:#E9C44D"></span>Vision Education Mission · An arm of CVM</div>
+      <h2 data-reveal="line" style="margin:0;max-width:1000px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,5.2vw,84px);line-height:1.02;letter-spacing:-.015em;text-wrap:balance">“We will work to provide <em style="color:#E9C44D">free, quality education</em> to the most vulnerable and needy children of humanity, in places around the world.”</h2>
+      <div data-reveal="up" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px 40px;pointer-events:auto">
+        <p style="margin:0;max-width:520px;font-size:16px;line-height:1.65;color:#E4DBEB">The Vision Education Mission (VEM) exists as an arm of CVM, to fulfill the mission of the church.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a href="#contact" style="display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 28px;border-radius:999px;background:#E9C44D;color:#291638;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:background .3s, gap .3s" style-hover="background:#F3D778;color:#291638;gap:16px">Support VEM <span>→</span></a>
+          <a href="#" style="display:inline-flex;align-items:center;height:52px;padding:0 26px;border-radius:999px;border:1px solid rgba(247,244,239,.45);color:#F7F4EF;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase" style-hover="border-color:#E9C44D;color:#F7F4EF">Learn more</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:0 clamp(20px,5vw,72px) clamp(96px,12vw,160px)">
+    <div style="max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(16px,2vw,28px);align-items:start">
+      <sc-for list="{{ vemImages }}" as="v" hint-placeholder-count="3">
+        <figure data-reveal="img" data-delay="{{ v.delay }}" style="margin:0;margin-top:{{ v.offset }};display:flex;flex-direction:column;gap:12px">
+          <div style="position:relative;aspect-ratio:{{ v.ratio }};overflow:hidden;background:#291638">
+            <div style="position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)" style-hover="transform:scale(1.05)">
+              <image-slot id="{{ v.slot }}" shape="rect" placeholder="{{ v.ph }}"></image-slot>
+            </div>
+          </div>
+          <figcaption style="font-size:13px;color:#B6A7C4">{{ v.cap }}</figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- WORSHIP & EVENTS -->
+<section id="worship" data-screen-label="08 Worship &amp; Events" style="background:#F7F4EF;padding:clamp(96px,12vw,170px) clamp(20px,5vw,72px)">
+  <div style="max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(48px,6vw,80px)">
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <div data-reveal="up" style="display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#48265F"><span style="width:44px;height:1px;background:#E9C44D"></span>Worship &amp; Events</div>
+      <h2 data-reveal="line" style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(44px,6vw,96px);line-height:.95;letter-spacing:-.02em">Gather <em style="font-weight:300;color:#48265F">with us.</em></h2>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(40px,5vw,80px);align-items:stretch">
+      <div style="flex:1 1 420px;display:flex;flex-direction:column">
+        <div data-reveal="up" style="font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#48265F;padding-bottom:16px;border-bottom:1px solid rgba(41,22,56,.18)">Every Sunday</div>
+        <sc-for list="{{ services }}" as="s" hint-placeholder-count="2">
+          <div data-reveal="up" style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:26px 0;border-bottom:1px solid rgba(41,22,56,.14)">
+            <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,3vw,44px);line-height:1">{{ s.place }}</span><span style="font-size:14px;color:#5B4A66">{{ s.note }}</span></div>
+            <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(34px,3.4vw,52px);line-height:1;color:#48265F">{{ s.time }}</span>
+          </div>
+        </sc-for>
+        <div data-reveal="up" style="display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#48265F;padding:48px 0 16px;border-bottom:1px solid rgba(41,22,56,.18)">
+          <span>Upcoming</span>
+          <sc-if value="{{ drafts }}"><span style="font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;padding:5px 7px;border:1px dashed currentColor">Placeholder · supply real dates</span></sc-if>
+        </div>
+        <sc-for list="{{ events }}" as="e" hint-placeholder-count="2">
+          <a href="#" data-reveal="up" style="display:flex;align-items:center;gap:24px;padding:22px 0;border-bottom:1px solid rgba(41,22,56,.14);color:#291638;transition:padding .4s" style-hover="padding-left:12px;color:#48265F">
+            <span style="width:76px;flex:none;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#5B4A66">{{ e.date }}</span>
+            <span style="flex:1;font-family:'Cormorant Garamond',serif;font-size:28px;line-height:1.1">{{ e.title }}</span>
+            <span style="color:#48265F">→</span>
+          </a>
+        </sc-for>
+      </div>
+      <a href="https://www.youtube.com/channel/UC6OaHTpnRcTDO1P36ujRUSQ" target="_blank" rel="noopener" data-reveal="up" style="flex:1 1 460px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:520px;overflow:hidden;background:#291638;color:#F7F4EF">
+        <div style="position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)" style-hover="transform:scale(1.04)">
+          <image-slot id="watch-online" shape="rect" placeholder="MEDIA · Pastor preaching, sermon still from YouTube · 4:5"></image-slot>
+        </div>
+        <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(28,15,39,.15) 0%,rgba(28,15,39,.92) 100%)"></div>
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-70%);width:92px;height:92px;border-radius:50%;border:1px solid rgba(233,196,77,.8);display:grid;place-items:center;color:#E9C44D;font-size:20px;pointer-events:none;backdrop-filter:blur(6px)">▶</div>
+        <div style="position:relative;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:10px;pointer-events:none">
+          <span style="font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#E9C44D">Watch Online</span>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3vw,46px);line-height:1.05">Sermons, live streams and teaching</span>
+          <span style="font-size:14.5px;color:#E4DBEB">Christ Vision Ministries-Global on YouTube →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRAYER & CONTACT -->
+<section id="contact" data-screen-label="09 Prayer &amp; Contact" style="background:#291638;color:#F7F4EF;padding:clamp(96px,12vw,170px) clamp(20px,5vw,72px)">
+  <div style="max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(48px,7vw,120px)">
+    <div style="flex:1 1 380px;display:flex;flex-direction:column;gap:28px">
+      <div data-reveal="up" style="display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#E9C44D"><span style="width:44px;height:1px;background:#E9C44D"></span>Prayer &amp; Contact</div>
+      <h2 data-reveal="line" style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(44px,5.6vw,88px);line-height:.95;letter-spacing:-.02em">Bring your <em style="font-weight:300;color:#E9C44D">prayer</em> to us.</h2>
+      <p data-reveal="up" style="margin:0;max-width:440px;font-size:16px;line-height:1.65;color:#E4DBEB">Share a prayer request or send us a message. Our pastoral team will receive it with care.</p>
+      <div data-reveal="up" style="display:flex;flex-direction:column;margin-top:12px;border-top:1px solid rgba(233,196,77,.3)">
+        <sc-for list="{{ contacts }}" as="c" hint-placeholder-count="4">
+          <a href="{{ c.href }}" style="display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding:18px 0;border-bottom:1px solid rgba(233,196,77,.18);color:#F7F4EF" style-hover="color:#E9C44D">
+            <span style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#B6A7C4">{{ c.label }}</span>
+            <span style="font-size:16px">{{ c.value }}</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+    <div data-reveal="up" data-delay="150" style="flex:1.2 1 460px;background:#331D45;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;gap:6px;padding:5px;border:1px solid rgba(233,196,77,.3);border-radius:999px;align-self:flex-start">
+        <button type="button" onClick="{{ setPrayer }}" style="height:40px;padding:0 20px;border-radius:999px;border:none;cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:{{ tabPrayerBg }};color:{{ tabPrayerFg }};transition:background .3s, color .3s">Prayer request</button>
+        <button type="button" onClick="{{ setContact }}" style="height:40px;padding:0 20px;border-radius:999px;border:none;cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:{{ tabContactBg }};color:{{ tabContactFg }};transition:background .3s, color .3s">General enquiry</button>
+      </div>
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ onSubmit }}" style="display:flex;flex-direction:column;gap:26px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px">
+            <label style="display:flex;flex-direction:column;gap:10px"><span style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#B6A7C4">Name</span><input required="" placeholder="Your name" style="background:transparent;border:none;border-bottom:1px solid rgba(247,244,239,.3);padding:10px 0;font-size:17px;color:#F7F4EF;outline:none" style-focus="border-bottom-color:#E9C44D"></label>
+            <label style="display:flex;flex-direction:column;gap:10px"><span style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#B6A7C4">Email</span><input type="email" required="" placeholder="you@example.com" style="background:transparent;border:none;border-bottom:1px solid rgba(247,244,239,.3);padding:10px 0;font-size:17px;color:#F7F4EF;outline:none" style-focus="border-bottom-color:#E9C44D"></label>
+          </div>
+          <label style="display:flex;flex-direction:column;gap:10px"><span style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#B6A7C4">Phone · optional</span><input type="tel" placeholder="+1" style="background:transparent;border:none;border-bottom:1px solid rgba(247,244,239,.3);padding:10px 0;font-size:17px;color:#F7F4EF;outline:none" style-focus="border-bottom-color:#E9C44D"></label>
+          <label style="display:flex;flex-direction:column;gap:10px"><span style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#B6A7C4">{{ msgLabel }}</span><textarea required="" rows="4" placeholder="{{ msgPlaceholder }}" style="background:transparent;border:none;border-bottom:1px solid rgba(247,244,239,.3);padding:10px 0;font-size:17px;line-height:1.6;color:#F7F4EF;outline:none;resize:vertical" style-focus="border-bottom-color:#E9C44D"></textarea></label>
+          <sc-if value="{{ formPrayer }}" hint-placeholder-val="{{ true }}">
+            <label style="display:flex;align-items:center;gap:12px;font-size:14.5px;color:#E4DBEB;cursor:pointer;min-height:44px"><input type="checkbox" style="width:18px;height:18px;accent-color:#E9C44D">Keep my request confidential to the pastoral team</label>
+          </sc-if>
+          <button type="submit" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 30px;border-radius:999px;border:none;background:#E9C44D;color:#291638;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s, gap .3s" style-hover="background:#F3D778;gap:16px">{{ submitLabel }} <span>→</span></button>
+        </form>
+      </sc-if>
+      <sc-if value="{{ sent }}">
+        <div style="display:flex;flex-direction:column;gap:18px;padding:40px 0">
+          <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(36px,3.6vw,54px);line-height:1.05;color:#E9C44D">Thank you.</span>
+          <span style="font-size:16px;line-height:1.6;color:#E4DBEB;max-width:420px">Your message has been received. (Prototype only — nothing was sent.)</span>
+          <button type="button" onClick="{{ resetForm }}" style="align-self:flex-start;background:none;border:none;border-bottom:1px solid #E9C44D;color:#F7F4EF;padding:6px 0;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer">Send another</button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer data-screen-label="10 Footer" style="background:#1C0F27;color:#F7F4EF;padding:clamp(80px,10vw,140px) clamp(20px,5vw,72px) 32px">
+  <div style="max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(56px,7vw,96px)">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:32px clamp(32px,5vw,72px)">
+      <img src="assets/cvm-emblem.png" alt="Christ Vision Ministries Global logo" style="width:clamp(110px,11vw,150px);height:auto;border-radius:50%;display:block">
+      <p data-reveal="line" style="flex:1 1 520px;margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,5.4vw,88px);line-height:.98;letter-spacing:-.02em">Raising Kingdom Leaders, <em style="color:#E9C44D">Transforming Nations.</em></p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:40px;padding-top:44px;border-top:1px solid rgba(233,196,77,.25)">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#E9C44D;margin-bottom:6px">Explore</span>
+        <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="7"><a href="{{ l.href }}" style="font-size:15px;color:#D9CFE2">{{ l.label }}</a></sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#E9C44D;margin-bottom:6px">Ministries</span>
+        <sc-for list="{{ ministries }}" as="m" hint-placeholder-count="8"><a href="#ministries" style="font-size:15px;color:#D9CFE2">{{ m.name }}</a></sc-for>
+        <a href="#vem" style="font-size:15px;color:#D9CFE2">Vision Education Mission</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#E9C44D;margin-bottom:6px">Visit &amp; Contact</span>
+        <span style="font-size:15px;line-height:1.6;color:#D9CFE2">231 Main Street<br>Cherry Valley, MA 01611</span>
+        <a href="tel:+17744207610" style="font-size:15px;color:#D9CFE2">774-420-7610</a>
+        <a href="tel:+15088735711" style="font-size:15px;color:#D9CFE2">508-873-5711</a>
+        <a href="mailto:info@christvisionministries.org" style="font-size:15px;color:#D9CFE2">info@christvisionministries.org</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#E9C44D;margin-bottom:6px">Follow</span>
+        <a href="https://www.youtube.com/channel/UC6OaHTpnRcTDO1P36ujRUSQ" target="_blank" rel="noopener" style="font-size:15px;color:#D9CFE2">YouTube</a>
+        <a href="#" style="font-size:15px;color:#D9CFE2">Facebook</a>
+        <a href="#" style="font-size:15px;color:#D9CFE2">Instagram</a>
+        <sc-if value="{{ drafts }}"><span style="align-self:flex-start;font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border:1px dashed rgba(233,196,77,.6);color:#E9C44D">Confirm social links</span></sc-if>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;border-top:1px solid rgba(247,244,239,.1);font-size:13px;color:#B6A7C4">
+      <span>© 2015–{{ year }} Christ Vision Ministries Global. All rights reserved.</span>
+      <span>christvisionministries.org</span>
+    </div>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Cathedral&quot;,&quot;Arch&quot;,&quot;Chronicle&quot;],&quot;default&quot;:&quot;Cathedral&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Creative direction&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;showDrafts&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Review&quot;}}">
+class Component extends DCLogic {
+  state = { w: window.innerWidth, menuOpen: false, scrolled: false, ministry: 0, formType: 'prayer', sent: false, now: Date.now() };
+
+  componentDidMount() {
+    this.reduce = this.props.motion === false || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    this.onScroll = () => {
+      const s = window.scrollY > 40;
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+      if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = null; this.parallax(); });
+    };
+    window.addEventListener('resize', this.onResize);
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.clock = setInterval(() => this.setState({ now: Date.now() }), 20000);
+    this.setupReveal();
+    this.intro();
+    this.parallax();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('scroll', this.onScroll);
+    clearInterval(this.clock);
+    this.io && this.io.disconnect();
+  }
+  componentDidUpdate(prev) {
+    if (prev.motion !== this.props.motion) this.reduce = this.props.motion === false || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prev.heroStyle !== this.props.heroStyle) requestAnimationFrame(() => { this.heroIn(); this.parallax(); });
+  }
+  q(s) { return Array.from(document.querySelectorAll(s)); }
+
+  intro() {
+    const L = document.querySelector('[data-loader]');
+    if (!L) return;
+    if (this.reduce) { L.style.display = 'none'; return; }
+    this.q('[data-line]').forEach(el => { el.style.transform = 'translateY(110%)'; });
+    this.q('[data-hero-fade]').forEach(el => { el.style.opacity = 0; });
+    const E = 'cubic-bezier(.65,0,.35,1)';
+    const mark = L.querySelector('[data-loader-mark]');
+    mark && mark.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.2,.7,.1,1)', fill: 'both' });
+    const bar = L.querySelector('[data-loader-bar]');
+    bar && bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 1300, easing: E, fill: 'forwards' });
+    setTimeout(() => {
+      const a = L.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease', fill: 'forwards' });
+      a.onfinish = () => { L.style.display = 'none'; };
+      this.heroIn();
+    }, 1450);
+  }
+
+  heroIn() {
+    if (this.reduce) {
+      this.q('[data-line]').forEach(el => { el.style.transform = 'none'; });
+      this.q('[data-hero-fade]').forEach(el => { el.style.opacity = 1; });
+      return;
+    }
+    const E = 'cubic-bezier(.2,.7,.1,1)';
+    this.q('[data-line]').forEach((el, i) => el.animate([{ transform: 'translateY(110%)' }, { transform: 'translateY(0)' }], { duration: 1500, delay: 150 + i * 150, easing: E, fill: 'both' }));
+    this.q('[data-hero-fade]').forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 1100, delay: 800 + i * 120, easing: E, fill: 'both' }));
+    this.q('[data-kenburns]').forEach(el => el.animate([{ transform: 'scale(1.14)' }, { transform: 'scale(1.02)' }], { duration: 16000, easing: 'cubic-bezier(.15,.5,.2,1)', fill: 'both' }));
+    this.q('[data-sweep]').forEach(el => el.animate([{ transform: 'translate3d(-12%,-4%,0)' }, { transform: 'translate3d(12%,5%,0)' }], { duration: 18000, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' }));
+  }
+
+  setupReveal() {
+    if (this.reduce || !('IntersectionObserver' in window)) return;
+    const E = 'cubic-bezier(.2,.7,.1,1)';
+    const K = {
+      up: [{ opacity: 0, transform: 'translateY(36px)' }, { opacity: 1, transform: 'none' }],
+      line: [{ opacity: 1, clipPath: 'inset(-10% -10% 100% -10%)', transform: 'translateY(24px)' }, { opacity: 1, clipPath: 'inset(-10% -10% -10% -10%)', transform: 'none' }],
+      img: [{ opacity: 1, clipPath: 'inset(100% 0 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }],
+      rule: [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }]
+    };
+    const init = {
+      up: el => { el.style.opacity = 0; },
+      line: el => { el.style.opacity = 0; },
+      img: el => { el.style.opacity = 0; },
+      rule: el => { el.style.transform = 'scaleX(0)'; el.style.transformOrigin = 'left'; }
+    };
+    this.io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, k = el.dataset.reveal || 'up';
+      el.animate(K[k] || K.up, { duration: k === 'img' ? 1600 : k === 'rule' ? 1400 : 1200, delay: +(el.dataset.delay || 0), easing: E, fill: 'both' });
+      this.io.unobserve(el);
+    }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    this.q('[data-reveal]').forEach(el => { (init[el.dataset.reveal] || init.up)(el); this.io.observe(el); });
+  }
+
+  parallax() {
+    if (this.reduce) return;
+    const vh = window.innerHeight;
+    this.q('[data-parallax]').forEach(el => {
+      const r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      const f = parseFloat(el.dataset.parallax) || 0.08;
+      el.style.transform = `translate3d(0,${(-(r.top + r.height / 2 - vh / 2) * f).toFixed(1)}px,0)`;
+    });
+  }
+
+  renderVals() {
+    const w = this.state.w, mobile = w < 760, compact = w < 1180;
+    const hero = this.props.heroStyle ?? 'Cathedral';
+    const drafts = this.props.showDrafts ?? true;
+    const logoUrl = this.props.logoUrl || 'assets/cvm-emblem.png';
+    const tf = tz => { try { return new Date(this.state.now).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz }); } catch (e) { return ''; } };
+    const close = () => this.setState({ menuOpen: false });
+    const links = [['Home', '#home'], ['About', '#about'], ['Our Ministries', '#ministries'], ['Leadership', '#leadership'], ['Global Presence', '#global'], ['Media', '#worship'], ['Contact', '#contact']];
+    const M = [
+      ['Evangelism', 'Carrying the Gospel beyond our walls — winning the lost unto the salvation of Christ.', 'Street or open-air evangelism, people in conversation · 4:5'],
+      ['Music Ministry', 'Leading the congregation in heartfelt praise and worship through uplifting music.', 'Choir or worship band mid-song, stage light · 4:5'],
+      ['Praise Dance', 'Worship expressed through movement, celebration and joy.', 'Praise dancers in motion, flowing garments · 4:5'],
+      ["Children's Ministry", 'VisionKids — helping children grow in their faith.', 'VisionKids class, children engaged with teacher · 4:5'],
+      ['Women Ministry', 'Fellowship, prayer and discipleship among the women of CVM.', 'Women in fellowship or prayer circle · 4:5'],
+      ['Men Ministry', 'Brotherhood, accountability and servant leadership.', "Men's fellowship gathering · 4:5"],
+      ['Media Ministry', 'Bringing services and teaching to all who worship with us online.', 'Camera / livestream desk during service · 4:5'],
+      ['Usher Ministry', 'The first welcome at every gathering, serving with order and grace.', 'Ushers welcoming at the church door · 4:5']
+    ];
+    const a = this.state.ministry;
+    const ministries = M.map(([name, desc, ph], i) => ({
+      name, desc, ph: 'MINISTRY · ' + ph, slot: 'min-' + i, num: String(i + 1).padStart(2, '0'),
+      op: i === a ? 1 : 0.38, shift: i === a ? 14 : 0, arrowOp: i === a ? 1 : 0,
+      imgOp: i === a ? 1 : 0, imgScale: i === a ? 1 : 1.08,
+      mRadius: i % 2 === 0 ? '999px 999px 0 0' : '0',
+      select: () => { if (this.state.ministry !== i) this.setState({ ministry: i }); }
+    }));
+    const prayer = this.state.formType === 'prayer';
+    return {
+      mobile, desktop: !mobile, compact, wide: !compact,
+      heroCathedral: hero === 'Cathedral', heroArch: hero === 'Arch', heroChronicle: hero === 'Chronicle',
+      drafts, logoUrl, year: new Date().getFullYear(),
+      navBg: this.state.scrolled || this.state.menuOpen ? 'rgba(28,15,39,.88)' : 'rgba(28,15,39,.42)',
+      navLinks: links.map(([label, href], i) => ({ label, href, num: String(i + 1).padStart(2, '0'), onClick: close })),
+      menuOpen: this.state.menuOpen && compact,
+      menuLabel: this.state.menuOpen ? 'Close' : 'Menu',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      ministries, active: ministries[a],
+      places: [
+        { region: 'United States', name: 'Massachusetts', coords: '42.23° N · 71.87° W', time: tf('America/New_York'), tz: 'ET', service: '9:30 AM', lead: 'Pastor Moses Z. Makor', slot: 'place-ma', ph: 'PLACE · CVM Massachusetts sanctuary or congregation · 3:2', delay: 0 },
+        { region: 'West Africa', name: 'Liberia', coords: '6.43° N · 9.43° W', time: tf('Africa/Monrovia'), tz: 'GMT', service: '10:00 AM', lead: 'Apostle S. Melvin Waplo', slot: 'place-lr', ph: 'PLACE · CVM Global Liberia chapter gathering (2024) · 3:2', delay: 150 }
+      ],
+      leaders: [
+        { name: 'Apostle S. Melvin Waplo', role: 'Senior Pastor', place: 'Liberia, West Africa', slot: 'lead-waplo' },
+        { name: 'Rev. James P. Kandakai', role: 'Staff Pastor', place: '', slot: 'lead-kandakai' },
+        { name: 'Pst. Augustine F. Hallie', role: 'Staff Pastor', place: 'Liberia, West Africa', slot: 'lead-hallie' }
+      ],
+      vemImages: [
+        { slot: 'vem-1', ratio: '4/5', offset: '0px', delay: 0, ph: 'VEM · Child reading or writing, close · 4:5', cap: 'Learning' },
+        { slot: 'vem-2', ratio: '1/1', offset: 'clamp(0px,6vw,96px)', delay: 150, ph: 'VEM · Teacher with students · 1:1', cap: 'Teaching' },
+        { slot: 'vem-3', ratio: '4/5', offset: 'clamp(0px,2vw,32px)', delay: 300, ph: 'VEM · Community outreach / supplies distribution · 4:5', cap: 'Community' }
+      ],
+      services: [
+        { place: 'Massachusetts, USA', note: 'Cherry Valley', time: '9:30 AM' },
+        { place: 'Liberia, West Africa', note: 'Liberia chapter', time: '10:00 AM' }
+      ],
+      events: [
+        { date: 'Date TBC', title: 'Anniversary Celebration' },
+        { date: 'Date TBC', title: 'Revival Services' }
+      ],
+      contacts: [
+        { label: 'Visit', value: '231 Main Street, Cherry Valley, MA 01611', href: '#contact' },
+        { label: 'Phone', value: '774-420-7610', href: 'tel:+17744207610' },
+        { label: 'Mobile', value: '508-873-5711', href: 'tel:+15088735711' },
+        { label: 'Email', value: 'info@christvisionministries.org', href: 'mailto:info@christvisionministries.org' }
+      ],
+      formPrayer: prayer,
+      tabPrayerBg: prayer ? '#E9C44D' : 'transparent', tabPrayerFg: prayer ? '#291638' : '#E4DBEB',
+      tabContactBg: prayer ? 'transparent' : '#E9C44D', tabContactFg: prayer ? '#E4DBEB' : '#291638',
+      setPrayer: () => this.setState({ formType: 'prayer' }),
+      setContact: () => this.setState({ formType: 'contact' }),
+      msgLabel: prayer ? 'Your prayer request' : 'Your message',
+      msgPlaceholder: prayer ? 'How can we pray with you?' : 'How can we help?',
+      submitLabel: prayer ? 'Send prayer request' : 'Send message',
+      sent: this.state.sent, notSent: !this.state.sent,
+      onSubmit: e => { e.preventDefault(); this.setState({ sent: true }); },
+      resetForm: () => this.setState({ sent: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

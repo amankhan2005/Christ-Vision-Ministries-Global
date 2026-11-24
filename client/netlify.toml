@@ -1,0 +1,58 @@
+# Netlify — set the site's Base directory to "client" (this file's folder).
+[build]
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Set in the Netlify UI (Site configuration → Environment variables), with a DIFFERENT
+  # value per deploy context ("Different value for each deploy context"):
+  #   VITE_API_URL   Production:              https://cvm-api.onrender.com        (or api.christvisionministries.org)
+  #                  Branch deploys (staging) https://cvm-api-staging.onrender.com
+  #                  Deploy previews:         https://cvm-api-staging.onrender.com
+  #   VITE_SITE_URL  = https://christvisionministries.org   (canonical URLs; same in every context)
+  # The build fails if the production context points at a missing, non-https or staging API, and
+  # every non-production deploy is served with robots "noindex" (scripts/postbuild.mjs).
+  # The Content-Security-Policy is generated per build into dist/_headers (scripts/security-headers.mjs).
+
+# Production = the `main` branch. Staging = a branch deploy of the `staging` branch
+# (Site configuration → Build & deploy → Branches → add "staging").
+[context.production.environment]
+  VITE_SITE_ENV = "production"
+
+[context.staging.environment]
+  VITE_SITE_ENV = "staging"
+
+[context.deploy-preview.environment]
+  VITE_SITE_ENV = "staging"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    # Website photographs (not content-hashed): cache for a week, revalidate after.
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
