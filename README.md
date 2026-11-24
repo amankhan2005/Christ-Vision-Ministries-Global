@@ -579,7 +579,11 @@ The **public API strips unconfirmed values** (times, schedules, unconfirmed coor
 
 ## 11. Testing report
 
-**Latest totals (25 Nov 2026, staging-readiness round): backend 112/112 · client components 27/27 · end-to-end browser 72/72 · `npm audit --omit=dev` 0 vulnerabilities in both packages.**
+**Latest totals (25 Nov 2026, homepage first-visit fix): backend 112/112 · client components 30/30 · end-to-end browser 79/79 · `npm audit --omit=dev` 0 vulnerabilities in both packages.**
+
+**Homepage first-visit fix:** the scroll-reveal system (`client/src/motion/motion.js` → `startReveal`) wasn't restartable. React StrictMode in development runs effects start → stop → start. The first start tagged every block `data-watched`, the stop disconnected that observer, and the second start skipped every tagged block. So on a first visit, about 50 homepage blocks stayed at opacity 0 until navigating away re-rendered them. Each run now tracks its own watched elements and removes `motion-ok` when it stops. Regression tests:
+- `client/tests/reveal.test.jsx` renders the real homepage in StrictMode with motion on, and fails on the old code;
+- `client/e2e/homepage-first-visit.spec.js` runs with motion **enabled** (the rest of the suite uses reduced motion) for: first visit on desktop and phone; hard refresh and repeated refreshes; backend unavailable; backend hanging (cold start); a slow connection; navigating away and back. Against a dev server, it fails on the old code (55 blocks hidden) and passes with the fix.
 
 The staging-readiness round added:
 - **Backend:** 6 refund-reconciliation tests (renewal and first monthly payment matched through InvoicePayment; totals recomputed; no reactivation; partial refunds netted out of admin totals and CSV; an early refund retried rather than lost; foreign refunds ignored), 6 environment-safety tests (APP_ENV required; live and test keys locked to their environment; database-name separation; https only; no resend.dev in production; Cloudinary all-or-nothing), and a webhook live/test mode-mismatch test.
