@@ -49,7 +49,7 @@ services:
       - key: CORS_ORIGINS
         sync: false          # https://christvisionministries.org,https://www.christvisionministries.org
       - key: API_PUBLIC_URL
-        sync: false          # https://cvm-api.onrender.com or https://api.christvisionministries.org
+        sync: false          # this service's own URL from the Render dashboard (or https://api.christvisionministries.org)
       - key: MONGODB_URI
         sync: false          # Atlas URI ending in /cvm?retryWrites=true&w=majority
       - key: STRIPE_SECRET_KEY
@@ -112,7 +112,7 @@ services:
       - key: CORS_ORIGINS
         sync: false          # same as CLIENT_URL (add deploy-preview URLs if you test those)
       - key: API_PUBLIC_URL
-        sync: false          # https://cvm-api-staging.onrender.com
+        sync: false          # this service's own URL from the Render dashboard
       - key: MONGODB_URI
         sync: false          # Atlas URI ending in /cvm-staging?retryWrites=true&w=majority
       - key: STRIPE_SECRET_KEY

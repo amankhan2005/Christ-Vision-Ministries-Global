@@ -7,9 +7,11 @@
   NODE_VERSION = "22"
   # Set in the Netlify UI (Site configuration → Environment variables), with a DIFFERENT
   # value per deploy context ("Different value for each deploy context"):
-  #   VITE_API_URL   Production:              https://cvm-api.onrender.com        (or api.christvisionministries.org)
-  #                  Branch deploys (staging) https://cvm-api-staging.onrender.com
-  #                  Deploy previews:         https://cvm-api-staging.onrender.com
+  #   VITE_API_URL   Production:              <PRODUCTION_API_ORIGIN>  (the cvm-api service URL)
+  #                  Branch deploys (staging) <STAGING_API_ORIGIN>     (the cvm-api-staging service URL)
+  #                  Deploy previews:         <STAGING_API_ORIGIN>
+  #   Copy each origin from Render → service → the URL under its name (https://….onrender.com).
+  #   Render adds a random suffix when a name is taken, so never guess it. Origin only, no /api.
   #   VITE_SITE_URL  = https://christvisionministries.org   (canonical URLs; same in every context)
   # The build fails if the production context points at a missing, non-https or staging API, and
   # every non-production deploy is served with robots "noindex" (scripts/postbuild.mjs).

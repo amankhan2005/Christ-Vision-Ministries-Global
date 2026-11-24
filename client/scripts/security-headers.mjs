@@ -48,13 +48,22 @@ export function buildCsp({ apiUrl } = {}) {
 export function checkDeployContext({ context, apiUrl, siteEnv }) {
   const errors = [];
   const isProd = context === 'production';
-  if (isProd) {
-    if (!apiUrl) errors.push('VITE_API_URL must be set for the production build.');
-    else if (!/^https:\/\//.test(apiUrl)) errors.push('VITE_API_URL must use https in production.');
-    else if (/staging|localhost|127\.0\.0\.1/i.test(apiUrl)) errors.push(`Production build points at a non-production API (${apiUrl}).`);
-    if (siteEnv && siteEnv !== 'production') errors.push(`VITE_SITE_ENV is "${siteEnv}" in the production context.`);
-  } else if (context && apiUrl && !/^https:\/\//.test(apiUrl)) {
-    errors.push('VITE_API_URL must use https on Netlify.');
+  const where = isProd ? 'the production build' : `the ${context} build`;
+  if (context) {
+    // Every Netlify build needs it: there is no /api proxy on Netlify, so without it forms,
+    // events and donations would silently call the website itself.
+    if (!apiUrl) {
+      errors.push(`VITE_API_URL must be set for ${where} (the Render API origin, e.g. https://<service>.onrender.com).`);
+    } else if (!/^https:\/\//.test(apiUrl)) {
+      errors.push(`VITE_API_URL must use https (got "${apiUrl}").`);
+    } else {
+      let u;
+      try { u = new URL(apiUrl); } catch { errors.push(`VITE_API_URL is not a valid URL (got "${apiUrl}").`); }
+      // Origin only: the app adds /api itself, so ".../api" would call /api/api/… and break every request.
+      if (u && (u.pathname.replace(/\/+$/, '') || u.search || u.hash)) errors.push(`VITE_API_URL must be the API origin only, with no path (got "${apiUrl}"; use "${u.origin}").`);
+      if (isProd && /staging|localhost|127\.0\.0\.1/i.test(apiUrl)) errors.push(`Production build points at a non-production API (${apiUrl}).`);
+    }
+    if (isProd && siteEnv && siteEnv !== 'production') errors.push(`VITE_SITE_ENV is "${siteEnv}" in the production context.`);
   }
   return { errors, noindex: Boolean(context) && !isProd };
 }

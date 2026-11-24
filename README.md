@@ -270,20 +270,20 @@ The response contains an `image` object (`url`, `alt`, `width`, `height`, `varia
 ### Test mode, step by step (staging — never live keys, never real money)
 1. **Keys.** Stripe Dashboard → switch to **Test mode** → *Developers → API keys* → reveal the **test** secret key (`sk_test_…`). You can also create a *restricted* test key (`rk_test_…`) with write access to Checkout Sessions, Subscriptions and Invoices, and read access to Invoice Payments. Paste it straight into Render → `cvm-api-staging` → Environment → `STRIPE_SECRET_KEY`. Never put a key in chat, email or the repo.
 2. **Webhook endpoint (test mode).** *Developers → Webhooks → Add endpoint*:
-   - **URL:** `https://cvm-api-staging.onrender.com/api/webhooks/stripe`
+   - **URL:** `<STAGING_API_ORIGIN>/api/webhooks/stripe`
    - **API version:** `2026-11-18.endive`
    - **Events:** the nine listed under *Production* below.
 
    Copy its **signing secret** (`whsec_…`) → `STRIPE_WEBHOOK_SECRET` on `cvm-api-staging`, then let Render redeploy.
 3. **Configuration check** (read-only: creates nothing and charges nothing; refuses live keys):
    ```bash
-   cd server && STRIPE_SECRET_KEY=sk_test_… API_PUBLIC_URL=https://cvm-api-staging.onrender.com npm run verify:stripe
+   cd server && STRIPE_SECRET_KEY=sk_test_… API_PUBLIC_URL=<STAGING_API_ORIGIN> npm run verify:stripe
    ```
    It confirms the key is test mode and that the endpoint exists, is enabled, has all 9 events and uses the right API version.
 4. **Hosted Checkout, end to end** (real Stripe test Checkout in Chrome; aborts before typing anything unless the session ID is `cs_test_…`):
    ```bash
    cd client && CVM_ADMIN_EMAIL=… CVM_ADMIN_PASSWORD=… node e2e/stripe-checkout.staging.mjs \
-     --site https://staging--<netlify-site>.netlify.app --api https://cvm-api-staging.onrender.com --email you@yourdomain.org
+     --site https://staging--<netlify-site>.netlify.app --api <STAGING_API_ORIGIN> --email you@yourdomain.org
    ```
    It runs four gifts: a one-time success (4242), a refresh of the success page, a declined card (…0002), a donor cancel, and a monthly success. It then checks, through the API and admin API, that each has exactly one record with the right status, the recurring link, `environment: staging`, Stripe `test`, 0 needing review, 0 unsent receipts, and that the receipt was handed to Resend. Screenshots go to `client/test-results/stripe-staging/`. Afterwards, confirm the receipt and the monthly confirmation in your inbox. Then, in Stripe → Webhooks, check that every delivery returned 2xx.
    *Stripe's Checkout page is Stripe's markup. If a selector stops matching, the script stops with a message and a screenshot. Finish that scenario by hand using the table below.*
@@ -485,7 +485,7 @@ Legend: 🔑 needs your credentials or account · ✋ needs your manual approval
 | `MONGODB_URI` | `mongodb+srv://<staging-user>:<pw>@<cluster>/cvm-staging?retryWrites=true&w=majority` | `…<prod-user>:<pw>@<cluster>/cvm?retryWrites=true&w=majority` | Atlas → Database → Connect → Drivers (separate users, §4) | 🔑 |
 | `CLIENT_URL` | `https://staging--<site>.netlify.app` | `https://christvisionministries.org` | Netlify site URL / your domain | ✋ |
 | `CORS_ORIGINS` | same as `CLIENT_URL` | `https://christvisionministries.org,https://www.christvisionministries.org` | your domains | ✋ |
-| `API_PUBLIC_URL` | `https://cvm-api-staging.onrender.com` | `https://cvm-api.onrender.com` (or `https://api.christvisionministries.org`) | Render service URL | ✋ |
+| `API_PUBLIC_URL` | `<STAGING_API_ORIGIN>` | `<PRODUCTION_API_ORIGIN>` (or `https://api.christvisionministries.org`) | Render service URL | ✋ |
 | `STRIPE_SECRET_KEY` | `sk_test_…` / `rk_test_…` | `sk_live_…` / `rk_live_…` | Stripe → Developers → API keys (test / live mode) | 🔑 |
 | `STRIPE_WEBHOOK_SECRET` | `whsec_…` of the **test** endpoint | `whsec_…` of the **live** endpoint | Stripe → Developers → Webhooks → endpoint → Signing secret | 🔑 |
 | `RESEND_API_KEY` | `re_…` (staging key) | `re_…` (production key) | Resend → API Keys (*Sending access*) | 🔑 |
@@ -495,9 +495,11 @@ Legend: 🔑 needs your credentials or account · ✋ needs your manual approval
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | optional | optional (event photos only) | Cloudinary → Settings → API Keys | 🔑 optional |
 
 ### Website: Netlify
+`<PRODUCTION_API_ORIGIN>` and `<STAGING_API_ORIGIN>` are the URLs Render shows under each service name (*Render → cvm-api / cvm-api-staging*), for example `https://something.onrender.com`. Render adds a random suffix when a name is already taken, so copy them; don't type them from memory. Use the **origin only**: `https`, no trailing `/api` and no path. The build checks all of this. Vite bakes the value in at build time, as does the CSP `connect-src`, so after changing it **trigger a new deploy**.
+
 | Variable | Production context | Branch deploy (`staging`) + deploy previews | Where it comes from | |
 |---|---|---|---|---|
-| `VITE_API_URL` | `https://cvm-api.onrender.com` | `https://cvm-api-staging.onrender.com` | Render service URLs (Netlify UI → per-context values) | ✋ |
+| `VITE_API_URL` | `<PRODUCTION_API_ORIGIN>` | `<STAGING_API_ORIGIN>` | Render service URLs (Netlify UI → per-context values) | ✋ |
 | `VITE_SITE_URL` | `https://christvisionministries.org` | same | your domain | ✋ |
 | `VITE_SITE_ENV` | `production` | `staging` | `netlify.toml` | ⚙️ |
 

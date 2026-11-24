@@ -3,7 +3,7 @@
  *
  *   node e2e/stripe-checkout.staging.mjs \
  *     --site https://staging--<netlify-site>.netlify.app \
- *     --api  https://cvm-api-staging.onrender.com \
+ *     --api  <STAGING_API_ORIGIN> \
  *     --email you@yourdomain.org            # receipts go here
  *     [--admin-email … --admin-password …]  # or env CVM_ADMIN_EMAIL / CVM_ADMIN_PASSWORD
  *     [--headed]
