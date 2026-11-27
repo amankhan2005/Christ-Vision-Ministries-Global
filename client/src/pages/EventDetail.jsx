@@ -84,10 +84,10 @@ export default function EventDetail() {
         </div>
       </section>
       {reg.mode === 'form' && (
-        <section className="pc ground-deep on-dark">
+        <section className="pc ground-white on-white">
           <div className="pc-grid">
             <div className="pc-copy">
-              <div className="eyebrow eyebrow--gold">Registration</div>
+              <div className="eyebrow">Registration</div>
               <h2 className="pc-h2">Save <em>your place.</em></h2>
               <p>We’ll send a confirmation to your email.</p>
             </div>

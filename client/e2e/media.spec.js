@@ -61,11 +61,10 @@ test.describe('media & videos (static)', () => {
     await expect(page.locator('#worship .rule-head-row a')).toHaveAttribute('href', /boxcast\.tv/);
   });
 
-  test('Photo credits page lists all 18 photos with licences', async ({ page }) => {
-    await page.goto('/');
-    await page.locator('footer a', { hasText: 'Photo credits' }).click();
-    await expect(page).toHaveURL(/\/photo-credits\/$/);
+  test('Photo credits page (no longer linked from the footer) lists all 19 photos with licences', async ({ page }) => {
+    await page.goto('/photo-credits/');
     await expect(page.locator('.credit-row')).toHaveCount(19);
-    await expect(page.locator('.credit-row', { hasText: 'Main Street, Cherry Valley MA' })).toContainText('CC BY 4.0');
+    await expect(page.locator('.credit-row', { hasText: 'Monrovia, Liberia' })).toContainText('CC BY 3.0');
+    await expect(page.locator('.credit-row', { hasText: '231 Main Street, Cherry Valley' })).toContainText('© Christ Vision Ministries Global');
   });
 });

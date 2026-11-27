@@ -73,10 +73,10 @@ export default function Ministry() {
       </section>
 
       {isEvangelism && (
-        <section className="pc ground-deep on-dark">
+        <section className="pc ground-white on-white">
           <div className="pc-grid">
             <div className="pc-copy">
-              <div className="eyebrow eyebrow--gold" data-reveal="up">Join the team</div>
+              <div className="eyebrow" data-reveal="up">Join the team</div>
               <h2 className="pc-h2" data-reveal="line">Share the <em>good news.</em></h2>
               <p data-reveal="up">If you’re passionate about sharing Christ’s love, we’d love to have you. Fill out the form and we’ll be in touch.</p>
             </div>
@@ -85,15 +85,15 @@ export default function Ministry() {
         </section>
       )}
 
-      <section className="band ground-royal on-dark">
+      <section className="band ground-white on-white">
         <div className="band-inner">
           <div>
-            <div className="eyebrow eyebrow--gold" data-reveal="up">Serving beyond our walls</div>
+            <div className="eyebrow" data-reveal="up">Serving beyond our walls</div>
             <p data-reveal="up">{VEM}</p>
           </div>
           <div className="btn-row" data-reveal="up">
             <Link className="btn btn-gold" to={P.visionEducationMission}>Vision Education Mission <span aria-hidden="true">→</span></Link>
-            <Link className="btn btn-ghost" to={P.contact}>Contact us</Link>
+            <Link className="btn btn-ghost-ink" to={P.contact}>Contact us</Link>
           </div>
         </div>
       </section>

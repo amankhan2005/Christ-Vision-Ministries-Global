@@ -112,7 +112,7 @@ describe('public content', () => {
     await seed({ log: () => {} });
     const settings = (await request(app).get('/api/settings')).body;
     assert.equal(settings.brandName, 'Christ Vision Ministries Global');
-    assert.equal(settings.contact.phone, '774-420-7610');
+    assert.equal(settings.contact.phone, '508-455-5352');
     const sunday = settings.serviceTimes.find((s) => s.region === 'massachusetts');
     assert.equal(sunday.confirmed, false);
     assert.equal(sunday.time, '', 'unconfirmed Sunday time is not published');

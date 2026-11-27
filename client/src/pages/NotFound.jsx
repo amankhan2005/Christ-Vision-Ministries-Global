@@ -9,8 +9,8 @@ export default function NotFound() {
     <PageHero label="Not found" eyebrow="404" title={'This page\n*could not be found.*'} intro="It may have moved. Try one of these instead.">
       <span style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
         <Link className="btn btn-gold" to={P.home}>Home <span aria-hidden="true">→</span></Link>
-        <Link className="btn btn-ghost" to={P.ministries}>Our ministries</Link>
-        <Link className="btn btn-ghost" to={P.contact}>Contact</Link>
+        <Link className="btn btn-ghost-ink" to={P.ministries}>Our ministries</Link>
+        <Link className="btn btn-ghost-ink" to={P.contact}>Contact</Link>
       </span>
     </PageHero>
   );

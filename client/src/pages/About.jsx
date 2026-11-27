@@ -54,11 +54,11 @@ export default function About() {
 
       <MissionVisionSection sec={home('mission-vision')} />
 
-      <section className="chapter ground-royal on-dark">
+      <section className="chapter ground-ivory on-ivory">
         <div className="chapter-stack">
           <div className="sec-head">
             <div>
-              <div className="eyebrow eyebrow--gold" data-reveal="up">Core values</div>
+              <div className="eyebrow" data-reveal="up">Core values</div>
               <h2 className="h2" data-reveal="line">{inline(vmSec('values').heading?.replace('WE LAST', '*WE LAST*') || 'Our core values: *WE LAST*')}</h2>
             </div>
             <p className="lede" data-reveal="up">Worship, Excellence, Love, Accountability, Salvation and Trust.</p>
@@ -67,16 +67,16 @@ export default function About() {
         </div>
       </section>
 
-      <section className="band ground-deepest on-dark">
+      <section className="band ground-white on-white">
         <div className="band-inner">
           <div>
-            <div className="eyebrow eyebrow--gold" data-reveal="up">{member.heading || 'Become a member'}</div>
+            <div className="eyebrow" data-reveal="up">{member.heading || 'Become a member'}</div>
             <h2 className="h2" data-reveal="line">Come <em>as you are.</em></h2>
             <Prose text={member.body} className="prose" leadFirst={false} />
           </div>
           <div className="btn-row" data-reveal="up">
             <Link className="btn btn-gold" to={P.contact}>Get in touch <span aria-hidden="true">→</span></Link>
-            <Link className="btn btn-ghost" to={P.visionMission}>Vision &amp; mission</Link>
+            <Link className="btn btn-ghost-ink" to={P.visionMission}>Vision &amp; mission</Link>
           </div>
         </div>
       </section>

@@ -144,11 +144,11 @@ export default function Gallery() {
       </PageHero>
 
       {/* Featured video */}
-      <section className="chapter ground-deep on-dark media-featured" aria-labelledby="featured-title">
+      <section className="chapter ground-white on-white media-featured" aria-labelledby="featured-title">
         <div className="chapter-stack">
           <div className="sec-head">
             <div>
-              <div className="eyebrow eyebrow--gold" data-reveal="up">Featured</div>
+              <div className="eyebrow" data-reveal="up">Featured</div>
               <h2 id="featured-title" className="h2" data-reveal="line">Watch <em>now.</em></h2>
             </div>
             {meta.totalVideos > 0 && <p className="lede" data-reveal="up">{meta.totalVideos} video{meta.totalVideos === 1 ? '' : 's'} from our services and ministries.</p>}
@@ -161,26 +161,26 @@ export default function Gallery() {
                 <h3>{featured.title}</h3>
                 {featured.publishedAt && <time dateTime={featured.publishedAt}>{fmtDate(featured.publishedAt)}</time>}
                 {featured.description && <p>{featured.description}</p>}
-                {featured.video?.url && <a className="text-link text-link--light" href={featured.video.url} target="_blank" rel="noopener noreferrer">Watch on YouTube →</a>}
+                {featured.video?.url && <a className="text-link" href={featured.video.url} target="_blank" rel="noopener noreferrer">Watch on YouTube →</a>}
               </div>
             </div>
           ) : (
-            <p className="empty-note">Videos will appear here soon.{youtube && <> In the meantime, visit our <a href={youtube} target="_blank" rel="noopener noreferrer" className="text-link text-link--light">YouTube channel</a>.</>}</p>
+            <p className="empty-note">Videos will appear here soon.{youtube && <> In the meantime, visit our <a href={youtube} target="_blank" rel="noopener noreferrer" className="text-link">YouTube channel</a>.</>}</p>
           )}
         </div>
       </section>
 
       {/* Live (BoxCast) */}
-      <section className="band ground-royal on-dark live-band" aria-labelledby="live-title">
+      <section className="band ground-ivory on-ivory live-band" aria-labelledby="live-title">
         <div className="band-inner">
           <div>
-            <div className="eyebrow eyebrow--gold" data-reveal="up"><span className="live-dot" aria-hidden="true" /> Live worship</div>
+            <div className="eyebrow" data-reveal="up"><span className="live-dot" aria-hidden="true" /> Live worship</div>
             <h2 id="live-title" className="h2" data-reveal="line">Worship with us <em>live.</em></h2>
             <p data-reveal="up">Our services are broadcast live on BoxCast. {sundays.some((t) => t.time) ? sundays.filter((t) => t.time).map((t) => `${t.label}: ${t.time}`).join(' · ') : 'Service times will be announced soon.'}</p>
           </div>
           <div className="btn-row" data-reveal="up">
             {boxcast && <a className="btn btn-gold" href={boxcast} target="_blank" rel="noopener noreferrer"><span className="btn-play" aria-hidden="true">▶</span> Watch live on BoxCast</a>}
-            <Link className="btn btn-ghost" to={P.live}>Live worship page</Link>
+            <Link className="btn btn-ghost-ink" to={P.live}>Live worship page</Link>
           </div>
         </div>
       </section>

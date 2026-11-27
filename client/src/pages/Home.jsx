@@ -3,7 +3,7 @@ import { useSeo } from '../lib/seo.js';
 import { useSettings, fullAddress } from '../lib/settings.jsx';
 import { SITE_URL, P } from '../lib/paths.js';
 import {
-  AboutSection, ContactSection, GlobalSection, HeroSection, LeadershipSection, MinistriesSection, MissionVisionSection, VemSection, WorshipSection, useHomeData,
+  AboutSection, ContactSection, GlobalSection, HeroSection, LeadershipSection, MinistriesSection, MissionVisionSection, SupportersSection, VemSection, WorshipSection, useHomeData,
 } from '../sections/HomeSections.jsx';
 
 function churchJsonLd(s) {
@@ -39,6 +39,7 @@ export default function Home() {
       {has('vem') && <VemSection sec={sec('vem')} />}
       {has('worship') && <WorshipSection sec={sec('worship')} />}
       {has('contact') && <ContactSection sec={sec('contact')} panelProps={{ tabs: 'both', source: 'home' }} />}
+      {has('supporters') && <SupportersSection sec={sec('supporters')} />}
       <span hidden data-address={fullAddress(settings.contact)} />
     </>
   );

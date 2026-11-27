@@ -4,14 +4,14 @@ import { ImageSlot } from './ImageSlot.jsx';
 import { useHeroIntro } from '../motion/useHeroIntro.js';
 
 /**
- * Inner-page opening chapter, built from the Cathedral hero's system: deep
- * purple ground, gold eyebrow with rule, masked-line serif headline (gold italic
- * emphasis), drifting light, optional full-bleed image or arch portrait.
+ * Inner-page opening chapter. Without a full-bleed photo it is a light (ivory) chapter
+ * with charcoal headline and purple italic accent; with `media` the photo sits under a
+ * neutral dark scrim with light type (client's white-focused refinement, Nov 2026).
  */
 export function PageHero({ eyebrow, title, intro, crumbs, media, arch, children, label }) {
   const ref = useHeroIntro([title]);
   return (
-    <section ref={ref} className={`page-hero on-dark${media ? ' has-media' : ''}`} data-screen-label={label}>
+    <section ref={ref} className={`page-hero ${media ? 'has-media on-dark' : 'is-light on-ivory'}`} data-screen-label={label}>
       {media && (
         <>
           <div className="hero-media" data-kenburns="">
@@ -21,7 +21,7 @@ export function PageHero({ eyebrow, title, intro, crumbs, media, arch, children,
           <div className="scrim" />
         </>
       )}
-      <div className="sweep" data-sweep="" />
+      {media && <div className="sweep" data-sweep="" />}
       <div className="page-hero-inner">
         <div className="page-hero-grid">
           <div>
@@ -35,7 +35,7 @@ export function PageHero({ eyebrow, title, intro, crumbs, media, arch, children,
                 ))}
               </nav>
             ) : eyebrow ? (
-              <div className="eyebrow eyebrow--gold" data-hero-fade="">{eyebrow}</div>
+              <div className={`eyebrow${media ? ' eyebrow--gold' : ''}`} data-hero-fade="">{eyebrow}</div>
             ) : null}
             <h1 className="page-h1"><MaskedLines text={title} /></h1>
             {intro && <p className="page-intro" data-hero-fade="">{intro}</p>}

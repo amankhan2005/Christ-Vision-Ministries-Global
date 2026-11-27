@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { usePage } from '../lib/usePage.js';
 import { useSeo } from '../lib/seo.js';
 import { leaders as allLeaders } from '../lib/content.js';
-import { useService } from '../lib/settings.jsx';
+import { useService, useSettings, telHref, whatsappHref } from '../lib/settings.jsx';
 import { P } from '../lib/paths.js';
 import { leaderName, clock } from '../lib/format.js';
 import { Prose } from '../lib/text.jsx';
@@ -14,6 +14,7 @@ export default function LiberiaBranch() {
   const { page, sec } = usePage('liberia-branch');
   const leaders = allLeaders();
   const lr = useService('liberia');
+  const office = useSettings().liberia || {};
   useSeo({ title: page.seo?.title, description: page.seo?.description, path: P.liberiaBranch });
   const pastors = leaders.filter((l) => /Liberia/i.test(l.location || ''));
   const overseers = sec('overseers');
@@ -43,6 +44,19 @@ export default function LiberiaBranch() {
                 ))}
               </div>
               {address.body ? <Prose text={address.body} /> : null}
+              {office.address && (
+                <div className="office" data-reveal="up">
+                  <div className="eyebrow">{office.label || 'Liberia office'}</div>
+                  <address>{office.address}</address>
+                  <div className="office-links">
+                    {office.phone && <a href={telHref(office.phone)}>Call {office.phone}</a>}
+                    {office.whatsapp && <a href={whatsappHref(office.whatsapp)} target="_blank" rel="noopener noreferrer" aria-label={`Chat on WhatsApp, ${office.whatsapp}`}>WhatsApp {office.whatsapp}</a>}
+                  </div>
+                </div>
+              )}
+              <div className="btn-row" data-reveal="up">
+                <Link className="btn btn-purple" to={P.visionEducationMission}>Vision Education Mission <span aria-hidden="true">→</span></Link>
+              </div>
             </div>
           </div>
         </div>
@@ -62,10 +76,10 @@ export default function LiberiaBranch() {
         </div>
       </section>
 
-      <section className="pc ground-deep on-dark">
+      <section className="pc ground-white on-white">
         <div className="pc-grid">
           <div className="pc-copy">
-            <div className="eyebrow eyebrow--gold" data-reveal="up">Drop a prayer request</div>
+            <div className="eyebrow" data-reveal="up">Drop a prayer request</div>
             <h2 className="pc-h2" data-reveal="line">We’d love to <em>pray</em> with you.</h2>
             <p data-reveal="up">Fill out the form so we can learn about you and your needs. Every request is kept private.</p>
           </div>

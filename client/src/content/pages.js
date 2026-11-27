@@ -58,12 +58,12 @@ export const PAGES = {
           {
             title: "Our Vision",
             subtitle: "Matthew 28:18–20",
-            body: "We exist to win the lost to the salvation of Christ through the teaching of His Word, and *to minister to the needy with the love of God,* as Christ has commanded us."
+            body: "To build a world transformed by spiritual integrity and empowered by the global spread of the Gospel — *where every life touched becomes a vessel for change.*"
           },
           {
             title: "Our Mission",
             subtitle: "Matthew 25:34–40",
-            body: "We devote ourselves to the love of mankind and to serving the needy and under-privileged in our communities and the wider society. *We commit ourselves to teaching the Word of God for Christian discipleship.*"
+            body: "To serve humanity with Christ-like compassion by providing support to the marginalized, while *empowering communities through faith-based outreach, education, and spiritual discipleship rooted in the Word of God.*"
           }
         ]
       },
@@ -85,7 +85,8 @@ export const PAGES = {
       },
       {
         key: "vem",
-        eyebrow: "Vision Education Mission · An arm of CVM",
+        eyebrow: "Education That Changes Lives",
+        title: "Vision Education Mission",
         heading: "“We will work to provide *free, quality education* to the most vulnerable and needy children of humanity, in places around the world.”",
         body: "The Vision Education Mission (VEM) exists as an arm of CVM, to fulfill the mission of the church.",
         ctas: [
@@ -120,6 +121,10 @@ export const PAGES = {
         eyebrow: "Prayer & Contact",
         heading: "Bring your *prayer* to us.",
         body: "Share a prayer request or send us a message. Our pastoral team will receive it with care."
+      },
+      {
+        key: "supporters",
+        heading: "Trusted by Organizations Committed to *Impact and Change*"
       }
     ]
   },
@@ -165,13 +170,13 @@ export const PAGES = {
         key: "vision",
         heading: "Our vision",
         scripture: "Matthew 28:18–20",
-        body: "We exist to win the lost to the salvation of Christ through the teaching of His Word, and to minister to the needy with the love of God, as Christ has commanded us."
+        body: "To build a world transformed by spiritual integrity and empowered by the global spread of the Gospel — where every life touched becomes a vessel for change."
       },
       {
         key: "mission",
         heading: "Our mission",
         scripture: "Matthew 25:34–40",
-        body: "We devote ourselves to the love of mankind and to serving the needy and under-privileged in our communities and the wider society. We commit ourselves to teaching the Word of God for Christian discipleship."
+        body: "To serve humanity with Christ-like compassion by providing support to the marginalized, while empowering communities through faith-based outreach, education, and spiritual discipleship rooted in the Word of God."
       },
       {
         key: "values",
@@ -281,7 +286,7 @@ export const PAGES = {
     h1: "Contact Christ Vision Ministries",
     seo: {
       title: "Contact & Directions | Christ Vision Ministries, Cherry Valley MA",
-      description: "Visit Christ Vision Ministries at 231 Main Street, Cherry Valley, MA 01611. Call 774-420-7610 or email info@christvisionministries.org."
+      description: "Visit Christ Vision Ministries at 231 Main Street, Cherry Valley, MA 01611. Call 508-455-5352 or email info@christvisionministries.org."
     },
     sections: [
       {

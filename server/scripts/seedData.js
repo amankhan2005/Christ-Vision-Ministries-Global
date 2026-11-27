@@ -20,8 +20,9 @@ export const settings = {
     region: 'MA',
     postalCode: '01611',
     country: 'US',
-    phone: '774-420-7610',
-    mobile: '508-873-5711',
+    phone: '508-455-5352',
+    // Cell number exactly as supplied (9 digits — awaiting the church's confirmation of the full number).
+    mobile: '508-873-571',
     email: 'info@christvisionministries.org',
   },
   // Sunday times appear in the approved design but are NOT yet confirmed by the church:
@@ -254,7 +255,7 @@ export const pages = [
     sections: [s('intro', 1, { body: '' }, false)],
   },
   { slug: 'contact', title: 'Contact Us', h1: 'Contact Christ Vision Ministries',
-    seo: { title: 'Contact & Directions | Christ Vision Ministries, Cherry Valley MA', description: 'Visit Christ Vision Ministries at 231 Main Street, Cherry Valley, MA 01611. Call 774-420-7610 or email info@christvisionministries.org.', canonicalPath: P.contact },
+    seo: { title: 'Contact & Directions | Christ Vision Ministries, Cherry Valley MA', description: 'Visit Christ Vision Ministries at 231 Main Street, Cherry Valley, MA 01611. Call 508-455-5352 or email info@christvisionministries.org.', canonicalPath: P.contact },
     sections: [s('intro', 1, { heading: 'We’d love to hear from you', body: 'Whether you’re planning your first visit, need prayer or want to join a ministry, reach out. Someone from our church family will get back to you.' })] },
   { slug: 'prayer-requests', title: 'Prayer Requests', h1: 'Drop a Prayer Request',
     seo: { title: 'Prayer Requests | Christ Vision Ministries', description: 'Share a prayer request with Christ Vision Ministries. Requests are kept private and shared only with our prayer team.', canonicalPath: P.prayerRequests },

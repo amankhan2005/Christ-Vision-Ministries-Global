@@ -100,7 +100,7 @@ test.describe('navigation', () => {
   test('desktop header links use sitePaths URLs', async ({ page }) => {
     await page.setViewportSize({ width: 1400, height: 900 });
     await page.goto('/');
-    const expected = { About: P.about, 'Our Ministries': P.ministries, Leadership: P.leadership, 'Global Presence': P.liberiaBranch, Media: P.media, Contact: P.contact };
+    const expected = { About: P.about, 'Our Ministries': P.ministries, Leadership: P.leadership, 'Global Presence': P.liberiaBranch, Education: P.visionEducationMission, Media: P.media, Contact: P.contact };
     for (const [label, path] of Object.entries(expected)) {
       await page.locator('.nav-links a', { hasText: new RegExp(`^${label}$`) }).click();
       await expect(page).toHaveURL(new RegExp(`${path}$`));

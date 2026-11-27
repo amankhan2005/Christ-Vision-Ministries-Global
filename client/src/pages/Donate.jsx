@@ -75,10 +75,10 @@ export default function Donate() {
         <span>Secure payments by Stripe</span>
         <span>One-time or monthly</span>
       </PageHero>
-      <section className="pc ground-deep on-dark">
+      <section className="pc ground-white on-white">
         <div className="pc-grid">
           <div className="pc-copy">
-            <div className="eyebrow eyebrow--gold" data-reveal="up">Give online</div>
+            <div className="eyebrow" data-reveal="up">Give online</div>
             <h2 className="pc-h2" data-reveal="line">Every gift <em>matters.</em></h2>
             <p data-reveal="up">You will be taken to Stripe’s secure checkout to complete your gift. We never see or store your card details. A receipt is emailed once your payment is confirmed.</p>
             {params.get('cancelled') && <div className="notice" role="status">Your checkout was canceled — no payment was taken. You can try again below.</div>}

@@ -14,9 +14,27 @@ export const SITE = {
     region: 'MA',
     postalCode: '01611',
     country: 'US',
-    phone: '774-420-7610',
-    mobile: '508-873-5711',
+    /** Phone — also shown as "Call us anytime" in the footer. */
+    phone: '508-455-5352',
+    /**
+     * Cell number exactly as supplied by the church (client instruction, Nov 2026). NOTE: it has
+     * only 9 digits, so the tel: link cannot connect until the full number is confirmed —
+     * see `unconfirmed` below. Do not "complete" it with a guessed digit.
+     */
+    mobile: '508-873-571',
     email: 'info@christvisionministries.org',
+  },
+  /** Liberia office — address exactly as supplied by the church (Nov 2026). */
+  liberia: {
+    label: 'Liberia office',
+    address: 'Zuo Town, Lower Margibi County, Liberia, West Africa.',
+    /** Liberia phone, also on WhatsApp. International format; links are built from the digits. */
+    phone: '+231 555 608 623',
+    whatsapp: '+231 555 608 623',
+  },
+  /** Details published as supplied but still needing the church's confirmation (never rendered). */
+  unconfirmed: {
+    mobile: { supplied: '508-873-571', reason: 'Only 9 digits — confirm the full 10-digit cell number.' },
   },
   /**
    * time: '' = "Time TBA" on the site. The approved design shows MA 9:30 AM and
@@ -43,4 +61,8 @@ export const SITE = {
 };
 
 export const fullAddress = (c = SITE.contact) => [c.addressLine, [c.city, `${c.region || ''} ${c.postalCode || ''}`.trim()].filter(Boolean).join(', ')].filter(Boolean).join(', ');
-export const telHref = (n = '') => `tel:+1${n.replace(/\D/g, '').replace(/^1/, '')}`;
+const digits = (n = '') => n.replace(/\D/g, '');
+/** tel: link. Numbers written with a leading "+" are international; others are US (+1). */
+export const telHref = (n = '') => (n.trim().startsWith('+') ? `tel:+${digits(n)}` : `tel:+1${digits(n).replace(/^1/, '')}`);
+/** WhatsApp chat link (wa.me wants the full international number, digits only). */
+export const whatsappHref = (n = '') => `https://wa.me/${digits(n)}`;

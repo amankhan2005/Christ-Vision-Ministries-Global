@@ -6,7 +6,8 @@ import { EventRows } from '../components/EventRows.jsx';
 import { PrayerContactPanel } from '../components/PrayerContactPanel.jsx';
 import { MaskedLines, inline, paragraphs } from '../lib/text.jsx';
 import { useHeroIntro } from '../motion/useHeroIntro.js';
-import { useSettings, useService, telHref, fullAddress } from '../lib/settings.jsx';
+import { useSettings, useService, telHref, whatsappHref, fullAddress } from '../lib/settings.jsx';
+import { PHOTOS } from '../content/photos.js';
 import { leaders as allLeaders, ministries as allMinistries } from '../lib/content.js';
 import { clock, leaderName } from '../lib/format.js';
 import { P } from '../lib/paths.js';
@@ -66,7 +67,7 @@ export function HeroSection({ sec }) {
 export function AboutSection({ sec }) {
   const [p1, ...rest] = paragraphs(sec.body);
   return (
-    <section id="about" className="about ground-ivory on-ivory" data-screen-label="02 About">
+    <section id="about" className="about ground-white on-white" data-screen-label="02 About">
       <div className="about-grid">
         <div className="about-media">
           <div className="about-main" data-reveal="img">
@@ -95,10 +96,10 @@ export function AboutSection({ sec }) {
 const ROMAN = ['I', 'II', 'III', 'IV'];
 export function MissionVisionSection({ sec, id }) {
   return (
-    <section id={id} className="mv ground-deep on-dark" data-screen-label="03 Mission & Vision">
+    <section id={id} className="mv ground-ivory on-ivory" data-screen-label="03 Mission & Vision">
       <img className="mv-watermark" src={emblem520} alt="" aria-hidden="true" decoding="async" />
       <div className="mv-stack">
-        <div className="eyebrow eyebrow--gold" data-reveal="up">{sec.eyebrow}</div>
+        <div className="eyebrow" data-reveal="up">{sec.eyebrow}</div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div className="mv-rule" data-reveal="rule" />
           {(sec.items || []).map((it, i) => (
@@ -154,11 +155,11 @@ export function GlobalSection({ sec, leaders = [] }) {
     { region: 'West Africa', name: 'Liberia', href: P.liberiaBranch, coords: '6.43° N · 9.43° W', tz: 'Africa/Monrovia', tzLabel: 'GMT', service: lr?.time, slot: 'place-lr', lead: byLocation(/Liberia/i), delay: 150 },
   ];
   return (
-    <section id="global" className="global ground-royal on-dark" data-screen-label="05 Global Presence">
+    <section id="global" className="global ground-ivory on-ivory" data-screen-label="05 Global Presence">
       <div className="global-stack">
         <div className="sec-head">
           <div>
-            <div className="eyebrow eyebrow--gold" data-reveal="up">{sec.eyebrow}</div>
+            <div className="eyebrow" data-reveal="up">{sec.eyebrow}</div>
             <h2 className="h2" data-reveal="line">{inline(sec.heading)}</h2>
           </div>
           {sec.body && <p className="lede" data-reveal="up">{sec.body}</p>}
@@ -166,7 +167,7 @@ export function GlobalSection({ sec, leaders = [] }) {
         <div style={{ position: 'relative' }}>
           {desktop && (
             <div className="atlantic" data-reveal="up" aria-hidden="true">
-              <svg viewBox="0 0 1000 120" preserveAspectRatio="none"><path d="M0 118 C 260 -30, 740 -30, 1000 118" fill="none" stroke="#E9C44D" strokeWidth="1" strokeDasharray="3 7" vectorEffect="non-scaling-stroke" /></svg>
+              <svg viewBox="0 0 1000 120" preserveAspectRatio="none"><path d="M0 118 C 260 -30, 740 -30, 1000 118" fill="none" stroke="#C9A43A" strokeWidth="1" strokeDasharray="3 7" vectorEffect="non-scaling-stroke" /></svg>
               <span>Atlantic</span>
             </div>
           )}
@@ -202,7 +203,7 @@ export function LeadershipSection({ sec, leaders = [], id = 'leadership' }) {
   // First sentence — ignores initials such as "Z." (a sentence ends after a word of 2+ letters).
   const firstSentence = (t = '') => (t.match(/^.*?[a-z]{2}[.!?](\s|$)/) || [t])[0].trim();
   return (
-    <section id={id} className="lead ground-ivory on-ivory" data-screen-label="06 Leadership">
+    <section id={id} className="lead ground-white on-white" data-screen-label="06 Leadership">
       <div className="lead-stack">
         {overseer && (
           <div className="lead-top">
@@ -245,17 +246,24 @@ const VEM_STRIP = [
   { slot: 'vem-2', ratio: '1/1', offset: 'clamp(0px,6vw,96px)', delay: 150 },
   { slot: 'vem-3', ratio: '4/5', offset: 'clamp(0px,2vw,32px)', delay: 300 },
 ];
+/** Educational photo strip — every vem-1…vem-3 photo present in src/content/photos.js. */
+const vemPhotos = () => VEM_STRIP.filter((v) => PHOTOS[v.slot]);
+
 export function VemSection({ sec, strip = true }) {
   const [primary, secondary] = sec.ctas || [];
+  const figures = strip ? vemPhotos() : [];
+  // With a section title ("Vision Education Mission") the quote is supporting text, not the heading.
+  const Quote = sec.title ? 'p' : 'h2';
   return (
-    <section id="vem" className="vem ground-deepest on-dark" data-screen-label="07 Vision Education Mission">
-      <div className="vem-hero">
+    <section id="vem" className="vem ground-white on-white" data-screen-label="07 Vision Education Mission">
+      <div className="vem-hero on-dark">
         <div className="parallax-box" data-parallax="0.15"><ImageSlot id="vem-hero" sizes="100vw" className="slot-dark" /></div>
         <div className="grade" />
         <div className="scrim" />
         <div className="vem-copy">
           <div className="eyebrow eyebrow--gold" data-reveal="up">{sec.eyebrow}</div>
-          <h2 className="vem-quote" data-reveal="line">{inline(sec.heading)}</h2>
+          {sec.title && <h2 className="vem-title" data-reveal="line">{sec.title}</h2>}
+          <Quote className={`vem-quote${sec.title ? ' vem-quote--sub' : ''}`} data-reveal="line">{inline(sec.heading)}</Quote>
           <div className="vem-actions" data-reveal="up">
             {sec.body && <p>{sec.body}</p>}
             <div className="btn-row">
@@ -265,13 +273,13 @@ export function VemSection({ sec, strip = true }) {
           </div>
         </div>
       </div>
-      {strip && (
+      {figures.length > 0 && (
         <div className="vem-strip-wrap">
           <div className="vem-strip">
-            {VEM_STRIP.map((v, i) => (
+            {figures.map((v, i) => (
               <figure className="vem-fig" key={v.slot} data-reveal="img" data-delay={v.delay} style={{ marginTop: v.offset }}>
                 <div className="vem-fig-media" style={{ aspectRatio: v.ratio }}><ImageSlot id={v.slot} sizes="(max-width: 900px) 90vw, 30vw" className="slot-dark" /></div>
-                <figcaption>{sec.items?.[i]?.title}</figcaption>
+                {(PHOTOS[v.slot].caption || sec.items?.[i]?.title) && <figcaption className={PHOTOS[v.slot].caption ? 'is-credit' : undefined}>{PHOTOS[v.slot].caption || sec.items[i].title}</figcaption>}
               </figure>
             ))}
           </div>
@@ -330,16 +338,20 @@ export function WorshipSection({ sec }) {
 export function ContactRows() {
   const s = useSettings();
   const c = s.contact || {};
+  const lr = s.liberia || {};
+  const maps = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
   const rows = [
-    { label: 'Visit', value: fullAddress(c), href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress(c))}`, external: true },
+    { label: 'Visit', value: fullAddress(c), href: maps(fullAddress(c)), external: true },
     c.phone && { label: 'Phone', value: c.phone, href: telHref(c.phone) },
-    c.mobile && { label: 'Mobile', value: c.mobile, href: telHref(c.mobile) },
+    c.mobile && { label: 'Cell', value: c.mobile, href: telHref(c.mobile) },
     c.email && { label: 'Email', value: c.email, href: `mailto:${c.email}` },
+    lr.address && { label: lr.label || 'Liberia office', value: lr.address, href: maps(lr.address), external: true },
+    lr.whatsapp && { label: 'Liberia · WhatsApp', value: lr.whatsapp, href: whatsappHref(lr.whatsapp), external: true, aria: `Chat on WhatsApp with our Liberia office, ${lr.whatsapp}` },
   ].filter(Boolean);
   return (
     <div className="contact-list" data-reveal="up">
       {rows.map((r) => (
-        <a key={r.label} className="contact-row" href={r.href} {...(r.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        <a key={r.label} className="contact-row" href={r.href} aria-label={r.aria} {...(r.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
           <span>{r.label}</span><span>{r.value}</span>
         </a>
       ))}
@@ -349,15 +361,45 @@ export function ContactRows() {
 
 export function ContactSection({ sec, id = 'contact', panelProps }) {
   return (
-    <section id={id} className="pc ground-deep on-dark" data-screen-label="09 Prayer & Contact">
+    <section id={id} className="pc ground-white on-white" data-screen-label="09 Prayer & Contact">
       <div className="pc-grid">
         <div className="pc-copy">
-          <div className="eyebrow eyebrow--gold" data-reveal="up">{sec.eyebrow}</div>
+          <div className="eyebrow" data-reveal="up">{sec.eyebrow}</div>
           <h2 className="pc-h2" data-reveal="line">{inline(sec.heading)}</h2>
           {sec.body && <p data-reveal="up">{sec.body}</p>}
           <ContactRows />
         </div>
         <PrayerContactPanel {...panelProps} />
+      </div>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------- 10 Supporting organizations
+const CVM_SEAL = emblem520;
+/**
+ * Client-supplied section (Nov 2026). Logos only, as supplied — no extra wording about the nature
+ * of each relationship. Official files: /images/logos/ (Microsoft: Wikimedia Commons "Microsoft logo
+ * (2012).svg"; Google for Nonprofits: google.com/nonprofits full-color lockup).
+ */
+export const SUPPORTERS = [
+  { name: 'Christ Vision Ministries Global', src: CVM_SEAL, width: 520, height: 520, kind: 'seal', h: 100 },
+  { name: 'Microsoft', src: '/images/logos/microsoft.svg', width: 337.6, height: 72, kind: 'wordmark', h: 42 },
+  { name: 'Google for Nonprofits', src: '/images/logos/google-for-nonprofits.svg', width: 1713, height: 192, kind: 'wordmark', h: 28 },
+];
+export function SupportersSection({ sec }) {
+  return (
+    <section id="supporters" className="supporters ground-white on-white" data-screen-label="10 Supporting organizations" aria-labelledby="supporters-title">
+      <div className="supporters-stack">
+        <h2 id="supporters-title" className="supporters-h2" data-reveal="line">{inline(sec.heading)}</h2>
+        <ul className="supporters-logos" data-reveal="up">
+          {SUPPORTERS.map((o) => (
+            <li key={o.name} className={`supporter supporter--${o.kind}`}>
+              {/* Display height per logo for balanced optical weight; width follows the file's own ratio. */}
+              <img src={o.src} alt={`${o.name} logo`} width={o.width} height={o.height} style={{ height: o.h }} loading="lazy" decoding="async" />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

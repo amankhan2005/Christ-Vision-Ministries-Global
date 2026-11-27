@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import emblem96 from '../assets/cvm-emblem-96.webp';
+import emblem192 from '../assets/cvm-emblem-192.webp';
 import { NAV_LINKS } from './nav.js';
 import { P } from '../lib/paths.js';
 import { useSettings } from '../lib/settings.jsx';
@@ -39,7 +39,7 @@ export function Header() {
       <header className="site-header">
         <nav className={`nav${scrolled || open ? ' is-solid' : ''}`} aria-label="Main">
           <Link to={P.home} className="brand" aria-label="Christ Vision Ministries Global — home">
-            <img src={emblem96} alt="Christ Vision Ministries Global logo" width="46" height="46" />
+            <img src={emblem192} alt="Christ Vision Ministries Global logo" width="60" height="60" decoding="async" />
             <span className="brand-name"><span>Christ Vision</span><span>Ministries Global</span></span>
           </Link>
           <div className="nav-links">

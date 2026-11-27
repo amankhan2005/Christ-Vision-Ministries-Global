@@ -1,12 +1,16 @@
 import { P } from '../lib/paths.js';
 
-/** Header/menu links — the design's seven, mapped from homepage anchors to real pages. */
+/**
+ * Header/menu links — the design's seven, mapped from homepage anchors to real pages,
+ * plus "Education" → the Vision Education Mission (VEM) page (client request, Nov 2026).
+ */
 export const NAV_LINKS = [
   { label: 'Home', href: P.home },
   { label: 'About', href: P.about },
   { label: 'Our Ministries', href: P.ministries },
   { label: 'Leadership', href: P.leadership },
   { label: 'Global Presence', href: P.liberiaBranch },
+  { label: 'Education', href: P.visionEducationMission },
   { label: 'Media', href: P.media },
   { label: 'Contact', href: P.contact },
 ];

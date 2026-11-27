@@ -53,7 +53,7 @@ export default function DonateSuccess() {
       <span role="status" aria-live="polite">Status: {state.status === 'checking' ? 'confirming' : state.status}</span>
       <span style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
         {['failed', 'expired', 'missing', 'error'].includes(state.status) && <Link className="btn btn-gold" to={P.donate}>Try again <span aria-hidden="true">→</span></Link>}
-        <Link className="btn btn-ghost" to={P.home}>Back to home</Link>
+        <Link className="btn btn-ghost-ink" to={P.home}>Back to home</Link>
       </span>
     </PageHero>
   );

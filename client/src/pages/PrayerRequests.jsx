@@ -11,10 +11,10 @@ export default function PrayerRequests() {
   return (
     <>
       <PageHero label="Prayer Requests" eyebrow="Prayer" title={'Bring your\n*prayer* to us.'} intro={sec('intro').body} />
-      <section className="pc ground-deep on-dark">
+      <section className="pc ground-white on-white">
         <div className="pc-grid">
           <div className="pc-copy">
-            <div className="eyebrow eyebrow--gold" data-reveal="up">Kept private</div>
+            <div className="eyebrow" data-reveal="up">Kept private</div>
             <h2 className="pc-h2" data-reveal="line">We’re <em>praying</em> with you.</h2>
             <p data-reveal="up">Your request is seen only by our pastoral team. You can submit anonymously — we will not record your name or phone number.</p>
             <ContactRows />

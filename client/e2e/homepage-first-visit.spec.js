@@ -8,7 +8,7 @@ import { test, expect } from '@playwright/test';
  */
 test.use({ reducedMotion: 'no-preference' });
 
-const SECTIONS = ['01 Hero', '02 About', '03 Mission & Vision', '04 Ministries', '05 Global Presence', '06 Leadership', '07 Vision Education Mission', '08 Worship & Events', '09 Prayer & Contact'];
+const SECTIONS = ['01 Hero', '02 About', '03 Mission & Vision', '04 Ministries', '05 Global Presence', '06 Leadership', '07 Vision Education Mission', '08 Worship & Events', '09 Prayer & Contact', '10 Supporting organizations'];
 
 function watchErrors(page) {
   const errors = [];

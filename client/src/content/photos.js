@@ -24,19 +24,23 @@ const church = (videoId) => ({ source: 'church', author: 'Christ Vision Ministri
 /** key → { width, height (of the master), alt, focus (CSS object-position), where, credit } */
 export const PHOTOS = {
   'hero-cathedral': { width: 2400, height: 1600, alt: 'A worshipper raises his hand in praise during a church service', focus: '62% 30%', where: 'Homepage hero', credit: stock('Galadima002', 'Ministers Conferences - Northern Nigeria Church (76)', 'Ministers_Conferences_-_Northern_Nigeria_Church_(76).jpg', 'CC0') },
-  'about-main': { width: 840, height: 720, alt: 'Members of Christ Vision Ministries Global in prayer during a Sunday worship service', focus: '50% 40%', where: 'Homepage & About · main arch', credit: church('jjaixtOqrNs') },
-  'about-detail': { width: 2400, height: 1351, alt: 'A woman reads her Bible during a church gathering', focus: '45% 40%', where: 'Homepage & About · detail', credit: stock('Tonny Mpagi', 'Woman Reading the Bible 1', 'Woman_Reading_the_Bible_1.jpg', 'BYSA4') },
+  'about-main': { width: 1360, height: 1020, alt: 'Men wearing flower garlands gather for a group photo at a church celebration', focus: '52% 35%', where: 'Homepage & About · main arch', credit: supplied('Men’s celebration — photograph supplied by the church') },
+  // Genuine church photograph supplied by CVM (Nov 2026). People are not named until the church identifies them.
+  'about-detail': { width: 1360, height: 1020, alt: 'Praise dancers in purple and a young dancer in white minister in dance during a church service', focus: '88% 45%', where: 'Homepage & About · detail', credit: supplied('Praise Dance Ministry — photograph supplied by the church') },
   'ministry-evangelism': { width: 2400, height: 1601, alt: 'A street evangelist preaches the gospel with a band beside him', focus: '62% 35%', where: 'Evangelism', credit: stock('Macnueldemi', 'STREET PREACHER', 'STREET_PREACHER.jpg', 'BYSA4') },
   'ministry-music': { width: 2400, height: 1598, alt: 'A church choir sings at microphones during worship', focus: '40% 35%', where: 'Music Ministry', credit: stock('MKwadyo', 'A choir', 'A_choir.jpg', 'BYSA4') },
-  'ministry-praise-dance': { width: 2400, height: 1600, alt: 'A praise dancer in white and gold lifts her arm in worship', focus: '38% 30%', where: 'Praise Dance Ministry', credit: stock('Modjou', 'Jeune femme Exécutant des pas de danse 2', 'Jeune_femme_Exécutant_des_pas_de_danse_2.jpg', 'BYSA4') },
+  'ministry-praise-dance': { width: 1360, height: 1020, alt: 'Praise dancers in purple and white minister in dance before the pulpit at Christ Vision Ministries', focus: '50% 45%', where: 'Praise Dance Ministry', credit: supplied('Praise Dance Ministry — photograph supplied by the church') },
   'ministry-visionkids': { width: 2400, height: 1800, alt: 'Children worship together in Sunday school', focus: '50% 40%', where: 'VisionKids', credit: stock('Chinemeremprince', 'A Sunday school children', 'A_Sunday_school_children.jpg', 'BYSA4') },
   'ministry-women': { width: 2400, height: 1738, alt: 'Women of a church fellowship walk together in matching purple and white', focus: '50% 45%', where: 'Women Ministry', credit: stock('Amuzujoe', 'Apostle Revolution Society Church', 'Apostle_Revolution_Society_Church.jpg', 'BYSA4') },
-  'ministry-men': { width: 2400, height: 1600, alt: 'Men pray together during a church gathering', focus: '60% 30%', where: 'Men Ministry', credit: stock('Galadima002', 'Ministers Conferences - Northern Nigeria Church (70)', 'Ministers_Conferences_-_Northern_Nigeria_Church_(70).jpg', 'CC0') },
+  'ministry-men': { width: 1360, height: 1020, alt: 'Men wearing flower garlands gather for a group photo at a church celebration', focus: '50% 35%', where: 'Men Ministry', credit: supplied('Men’s celebration — photograph supplied by the church') },
   'ministry-media': { width: 2400, height: 1600, alt: 'A videographer records an event with a professional camera', focus: '55% 40%', where: 'Media Ministry', credit: stock('Akhenebiri', 'Camera Rolling', 'Camera_Rolling.jpg', 'BYSA4') },
   'ministry-usher': { width: 2400, height: 2084, alt: 'Ushers serve during a church service, carrying the offering basket', focus: '35% 45%', where: 'Usher Ministry', credit: stock('Mawakhiwe', 'Usher collection tithe and offering', 'Usher_collection_tithe_and_offering.jpg', 'CC0') },
-  'place-ma': { width: 2400, height: 1800, alt: 'Main Street in Cherry Valley, Massachusetts', focus: '50% 50%', where: 'Global Presence · Massachusetts', credit: stock('John Phelan', 'Main Street, Cherry Valley MA', 'Main_Street,_Cherry_Valley_MA.jpg', 'BY4') },
+  'place-ma': { width: 765, height: 1020, alt: 'The Christ Vision Ministries church building and sign at 231 Main Street, Cherry Valley, Massachusetts', focus: '50% 52%', where: 'Global Presence · Massachusetts', credit: supplied('Our church at 231 Main Street, Cherry Valley — photograph supplied by the church') },
   'place-lr': { width: 2400, height: 1800, alt: 'A view over Monrovia, the capital of Liberia', focus: '50% 55%', where: 'Global Presence · Liberia; Liberia Branch', credit: stock('blk24ga', 'Monrovia, Liberia - panoramio (77)', 'Monrovia,_Liberia_-_panoramio_(77).jpg', 'BY3') },
+  // Classroom photograph (kept at the client's request, Nov 2026) — licensed stock, credited on /photo-credits/.
   'vem-hero': { width: 2214, height: 1610, alt: 'Pupils in purple uniforms learn to read in a primary school classroom', focus: '45% 50%', where: 'Vision Education Mission', credit: stock('Ramma isa danladi', '6.Children Students', '6.Children_Students.jpg', 'BYSA4') },
+  // Educational photographs kept at the client's request (Nov 2026). Licensed stock, not CVM's own programs;
+  // replace with genuine VEM photos (source 'church') when supplied.
   'vem-1': { width: 2400, height: 1280, alt: 'A girl writes carefully in her exercise book', focus: '40% 50%', where: 'VEM · Learning', credit: stock('Eric Wowoh', 'Power of Education', 'Power_of_Education_.jpg', 'BYSA4') },
   'vem-2': { width: 2400, height: 1800, alt: 'A teacher helps young students in a digital classroom', focus: '55% 50%', where: 'VEM · Teaching', credit: stock('Advancedsolver', 'Introducing digital classroom', 'Introducing_digital_classroom.jpg', 'BYSA4') },
   'vem-3': { width: 1600, height: 900, alt: 'Students and children from the community gather outdoors in Liberia', focus: '50% 55%', where: 'VEM · Community', credit: stock('Foundation Digital Schools Liberia', 'Dun-ke-ke-ya-dun', 'Dun-ke-ke-ya-dun.jpg', 'CC0') },
@@ -53,6 +57,16 @@ export const widthsFor = (p) => {
   return [...ws, Math.min(p.width, 2400)];
 };
 export const photoUrl = (key, w, ext = 'webp') => `/images/photos/${key}-${w}.${ext}`;
+
+/**
+ * Exact captions supplied by the church. Use them ONLY on the photographs they describe, e.g.
+ *   'vem-1': { …, caption: CAPTIONS.founderWithChildren2018 }   (genuine photos of the founder with the children)
+ * The Vision Education Mission photo strip prints a photo's `caption` when it has one, otherwise the
+ * homepage label (Learning / Teaching / Community).
+ */
+export const CAPTIONS = {
+  founderWithChildren2018: 'Founder Moses with City of Vision Sponsored Children in 2018, Logan Town, Liberia.',
+};
 
 /** Placeholder subjects for image spaces still awaiting genuine church photographs. */
 export const PLACEHOLDERS = {};
