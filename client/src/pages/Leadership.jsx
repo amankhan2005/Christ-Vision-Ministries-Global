@@ -6,6 +6,7 @@ import { P } from '../lib/paths.js';
 import { leaderName } from '../lib/format.js';
 import { PageHero } from '../components/PageHero.jsx';
 import { ImageSlot } from '../components/ImageSlot.jsx';
+import { StaffPortrait } from '../components/StaffPortrait.jsx';
 import { LeadershipSection } from '../sections/HomeSections.jsx';
 import { Prose } from '../lib/text.jsx';
 
@@ -49,7 +50,7 @@ export default function Leadership() {
             <div className="staff">
               {coordinators.map((l) => (
                 <div className="staff-row" key={l._id || l.name} data-reveal="up">
-                  <div className="staff-photo"><ImageSlot image={l.photo} label="Portrait" alt={l.photo?.alt || leaderName(l)} sizes="72px" /></div>
+                  <div className="staff-photo"><StaffPortrait leader={l} /></div>
                   <span className="staff-name">{leaderName(l)}</span>
                   <span className="staff-role">{l.role.replace(/^Coordinator, /, '')}</span>
                   <span className="staff-place">{l.ministry?.slug ? <Link to={`/${l.ministry.slug}/`} className="text-link">View ministry →</Link> : 'Coordinator'}</span>

@@ -802,3 +802,22 @@ a:hover { color: var(--royal); }
 
 /* Notices hold running text with inline links: flow as a paragraph (flex split them into columns). */
 .notice { display: block; }
+
+/* ---- staff rows: portrait or silhouette avatar, responsive to the column they sit in.
+   Narrow (phones, side columns): portrait | name / role / place stacked.
+   Wide (≥ 860px of container): the design's tabular row. */
+.staff { container-type: inline-size; }
+.staff-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 20px; row-gap: 4px; align-items: center; }
+.staff-row > .staff-photo { grid-row: 1 / span 3; width: 64px; height: 85px; }
+.staff-row > .staff-name, .staff-row > .staff-role, .staff-row > .staff-place { grid-column: 2; }
+.staff-row > .staff-name { font-size: clamp(24px, 6vw, 30px); }
+@container (min-width: 860px) {
+  .staff-row { grid-template-columns: 72px minmax(0, 1fr) minmax(110px, 200px) minmax(140px, 220px); column-gap: clamp(20px, 3vw, 48px); }
+  .staff-row > .staff-photo { grid-row: auto; width: 72px; height: 96px; }
+  .staff-row > .staff-name, .staff-row > .staff-role, .staff-row > .staff-place { grid-column: auto; }
+  .staff-row > .staff-name { font-size: clamp(28px, 2.8vw, 42px); }
+}
+.staff-photo { box-shadow: inset 0 0 0 1px rgba(31,29,35,.08); }
+.avatar { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; background: linear-gradient(180deg, #F3EFE8 0%, #E6E0D6 100%); color: #B3AB9F; }
+.avatar svg { width: 100%; height: 100%; display: block; fill: currentColor; }
+.staff-row:hover .avatar { color: #A69D90; }

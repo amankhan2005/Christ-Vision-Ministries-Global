@@ -74,7 +74,9 @@ test.describe('homepage content follows the church decisions', () => {
     // Photos come from the frontend; only leader portraits remain placeholders.
     expect(await page.locator('.slot img').count()).toBeGreaterThanOrEqual(18);
     await expect(page.locator('.lead-portrait img')).toHaveAttribute('alt', /Pastor Moses Z\. Makor/);
-    await expect(page.locator('.slot-empty')).toHaveCount(2); // Apostle Waplo + Pst. Hallie portraits still awaited
+    // No empty photo boxes: Apostle Waplo + Pst. Hallie show silhouette avatars until genuine portraits arrive.
+    await expect(page.locator('.slot-empty')).toHaveCount(0);
+    await expect(page.locator('.staff-row [data-portrait="avatar"]')).toHaveCount(2);
   });
 
   test('ministries index: hover swaps the arched stage; link goes to the SEO URL', async ({ page }) => {

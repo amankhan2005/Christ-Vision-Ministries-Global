@@ -155,3 +155,29 @@ test.describe('Nov 2026 refinement', () => {
     }
   });
 });
+
+test.describe('pastoral staff portraits', () => {
+  for (const [path, min] of [['/', 2], [P.liberiaBranch, 2], [P.leadership, 2]]) {
+    test(`${path}: every staff row shows a photo or a silhouette avatar, never an empty box`, async ({ page }) => {
+      for (const [w, h] of [[1440, 900], [820, 1180], [390, 844]]) {
+        await page.setViewportSize({ width: w, height: h });
+        await page.goto(path);
+        const rows = page.locator('.staff-row');
+        await expect(rows.first()).toBeVisible(); // pages are lazy-loaded routes
+        expect(await rows.count()).toBeGreaterThanOrEqual(min);
+        for (const row of await rows.all()) {
+          const name = (await row.locator('.staff-name').textContent()).trim();
+          const portrait = row.locator('.staff-photo');
+          await expect(portrait.locator('[data-portrait], [data-photo]'), name).toHaveCount(1);
+          await expect(portrait.locator('.slot-empty')).toHaveCount(0);
+          const avatar = portrait.locator('[data-portrait="avatar"]');
+          if (await avatar.count()) await expect(avatar).toHaveAttribute('aria-label', new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+          const box = await portrait.boundingBox();
+          expect(box.width, name).toBeGreaterThanOrEqual(60);
+          expect(Math.abs(box.height / box.width - 4 / 3), name).toBeLessThan(0.02);
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+      }
+    });
+  }
+});

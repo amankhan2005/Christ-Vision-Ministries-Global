@@ -4,8 +4,10 @@
  * Rev. James P. Kandakai is NOT listed until his position and identity are confirmed.
  *
  * Pastor Moses Z. Makor's portrait is the 'lead-makor' photo in ./photos.js (leadership arch).
- * photo: null shows the design placeholder in list rows. Add only genuine, identified portraits, e.g.
- *   photo: '/images/leaders/moses-makor.webp'
+ * photo: null shows a neutral silhouette avatar (components/StaffPortrait.jsx). Add only genuine,
+ * identified portraits — never a stand-in face — e.g.
+ *   photo: '/images/leaders/melvin-waplo.webp'   (file in client/public/images/leaders/)
+ * A photo that fails to load falls back to the avatar automatically.
  */
 export const LEADERS = [
   {

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { ImageSlot } from '../components/ImageSlot.jsx';
+import { StaffPortrait } from '../components/StaffPortrait.jsx';
 import { MinistriesIndex } from '../components/MinistriesIndex.jsx';
 import { EventRows } from '../components/EventRows.jsx';
 import { PrayerContactPanel } from '../components/PrayerContactPanel.jsx';
@@ -227,7 +228,7 @@ export function LeadershipSection({ sec, leaders = [], id = 'leadership' }) {
             <div className="staff-head" data-reveal="up">Pastoral Staff</div>
             {staff.map((l) => (
               <div className="staff-row" key={l._id || l.name} data-reveal="up">
-                <div className="staff-photo"><ImageSlot image={l.photo} label="Portrait" alt={l.photo?.alt || leaderName(l)} sizes="72px" /></div>
+                <div className="staff-photo"><StaffPortrait leader={l} /></div>
                 <span className="staff-name">{leaderName(l)}</span>
                 <span className="staff-role">{l.role.replace(/, Liberia$/, '')}</span>
                 <span className="staff-place">{l.location}</span>
